@@ -50,9 +50,11 @@ python -u -m experiments.fleet_grpo.train --out result/grpo_pure_l5_b16_k2_s46  
 | Run | Train20 | Test80 | Test80 vehicles | Test80 travel | Test80 late (min) |
 |---|---|---|---|---|---|
 | REINFORCE (`fleet_pomo_kl --pure`), epoch 1000 | -2.293 | -2.376 | 19.06 | 1924 | 40.4 |
-| GRPO (this trainer), epoch 866 checkpoint | -2.081 | -2.131 | 16.52 | 1777 | 37.3 |
+| GRPO (this trainer), epoch 1000 | -2.080 | -2.119 | 16.52 | 1776 | 33.5 |
 | LKH-3 Full History static plan (master `vrptw_env`, 100/1/5) | - | -2.205 | 19.0 | 1786 | 11.2 |
 
-On Test80, GRPO with true rain information scores -2.054, against -2.221 with the event
-inputs removed (blind). In accident cases its routes are still identical to the blind
-routes in 32 of 40, so it barely uses accident information.
+On Test80, GRPO with true rain information scores -2.053, against -2.219 with the event
+inputs removed (blind). Accident information is used only weakly. In 23 of 40 accident
+cases the routes are identical to the blind routes. Of the remaining cases, 15 score
+better and 2 score worse than blind. The mean is -2.185 with accident information and
+-2.197 blind, and most of the remaining lateness occurs in the accident cases.
