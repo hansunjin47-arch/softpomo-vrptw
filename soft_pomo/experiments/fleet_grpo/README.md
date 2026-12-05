@@ -15,7 +15,7 @@ Same concurrent event-driven environment (`TensorFleetEnv`) and same three metho
 
 | Method | Flags | Acting policy | Extra loss |
 |---|---|---|---|
-| Pure RL (no LLM) | `--pure --kl-coef 0` | `FleetContextPolicy` | none |
+| Pure RL (no LLM) | `--pure --kl-coef 0` (optionally `--entropy-coef 0.01`) | `FleetContextPolicy` | none |
 | Kim (LLM bias) | `--kl-coef 0` | `FleetContextKimPolicy`: softmax(l + b) | none |
 | Kim + KL | `--kl-coef 0.1` | same as Kim | lambda_e * sum_t KL(pi \|\| softmax(b)), annealed to 0 at epoch 500 |
 
@@ -51,6 +51,7 @@ python -u -m experiments.fleet_grpo.train --out result/grpo_pure_l5_b16_k2_s46  
 |---|---|---|---|---|---|
 | REINFORCE (`fleet_pomo_kl --pure`), epoch 1000 | -2.293 | -2.376 | 19.06 | 1924 | 40.4 |
 | GRPO (this trainer), epoch 1000 | -2.080 | -2.119 | 16.52 | 1776 | 33.5 |
+| GRPO + `--entropy-coef 0.01`, epoch 1000 | -2.062 | -2.109 | 17.00 | 1750 | 25.6 |
 | LKH-3 Full History static plan (master `vrptw_env`, 100/1/5) | - | -2.205 | 19.0 | 1786 | 11.2 |
 
 On Test80, GRPO with true rain information scores -2.053, against -2.219 with the event
@@ -58,3 +59,18 @@ inputs removed (blind). Accident information is used only weakly. In 23 of 40 ac
 cases the routes are identical to the blind routes. Of the remaining cases, 15 score
 better and 2 score worse than blind. The mean is -2.185 with accident information and
 -2.197 blind, and most of the remaining lateness occurs in the accident cases.
+
+Entropy bonus (`--entropy-coef 0.01`, per decision). Without it, the rollouts of an
+accident case converge onto one route set. Train best-rollout minus mean is about 0.015.
+The policy then learns two plans selected by the t=0 input:
+- With a rain forecast it uses 16 vehicles.
+- Without one, as in every accident case, it uses a weaker 17-vehicle plan. In that plan
+  customers 5, 21, 45 and 79 are late in every case.
+
+With the bonus, the policy uses one 17-vehicle plan for all cases. Results:
+- The event-free route improves from -2.092 to -2.007, with about 1.5 min of lateness.
+- Test80 accident cases improve from -2.185 to -2.102.
+- Test80 rain cases worsen from -2.053 to -2.115, because the 16-vehicle plan is not found.
+- Event inputs no longer help: Test80 scores -2.109 with event information and -2.098 blind.
+
+Pass `--entropy-coef` to the Kim runs as well when they are compared against this Pure baseline.

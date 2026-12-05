@@ -21,6 +21,10 @@ Routing stays concurrent and event-driven (TensorFleetEnv). Methods:
   --pure --kl-coef 0   Pure RL (no LLM)
   --kl-coef 0          Kim guided policy
   --kl-coef 0.1        Kim + KL(pi || softmax(guidance bias)), annealed to 0
+
+--entropy-coef c adds -c * sum_t H(pi(.|s_t)) (mean over rollouts) to keep the R rollouts
+of a group diverse; without it the group can collapse onto one route set and the
+group-relative advantage stops carrying signal (standard PPO entropy bonus).
 """
 import argparse
 from pathlib import Path
@@ -67,6 +71,7 @@ def replay_loss(net, Env, params, item, rows, copies, actions, old, lives, advan
     starts, enc = net.encode_events(inst, public, batch_size=copies)
     surrogate = torch.zeros(len(rows), device='cuda')
     kl = torch.zeros(len(rows), device='cuda')
+    entropy = torch.zeros(len(rows), device='cuda')
     clipped = weight = 0.
     approx_kl = 0.
     with torch.autocast('cuda', enabled=args.amp):
@@ -82,6 +87,10 @@ def replay_loss(net, Env, params, item, rows, copies, actions, old, lives, advan
             ratio = (log_new-old[t, rows]).exp()
             surr = torch.minimum(ratio*advantage, ratio.clamp(1-args.clip, 1+args.clip)*advantage)
             surrogate = surrogate+torch.where(live, surr, torch.zeros_like(surr))
+            if args.entropy_coef > 0:
+                pf = probs.float()
+                plogp = torch.where(pf > 0, pf*pf.clamp_min(1e-38).log(), torch.zeros_like(pf))
+                entropy = entropy+torch.where(live, -plogp.sum(1), torch.zeros_like(surr))
             if guided:
                 with torch.set_grad_enabled(lam > 0):
                     step_kl, _ = prior_kl(probs, env)
@@ -93,9 +102,10 @@ def replay_loss(net, Env, params, item, rows, copies, actions, old, lives, advan
             env.step(a, validate=True)
     if not bool(env.done.all()):
         raise RuntimeError('Replay did not finish')
-    return -surrogate.mean()+lam*kl.mean(), dict(clip_fraction=clipped/max(1, weight),
-                                                  approx_kl=approx_kl/max(1, weight),
-                                                  kl_prior=float(kl.detach().mean()))
+    loss = -surrogate.mean()+lam*kl.mean()-args.entropy_coef*entropy.mean()
+    return loss, dict(clip_fraction=clipped/max(1, weight), approx_kl=approx_kl/max(1, weight),
+                      kl_prior=float(kl.detach().mean()),
+                      entropy_per_step=float(entropy.detach().sum())/max(1, weight))
 
 
 def main():
@@ -110,6 +120,7 @@ def main():
     p.add_argument('--minibatch', type=int, default=16, help='copies per gradient step')
     p.add_argument('--ppo-epochs', type=int, default=2)
     p.add_argument('--clip', type=float, default=.2)
+    p.add_argument('--entropy-coef', type=float, default=0., help='entropy bonus per decision (0 = off)')
     p.add_argument('--cases', type=int, default=20)
     p.add_argument('--no-amp', dest='amp', action='store_false')
     args = p.parse_args()
@@ -132,6 +143,8 @@ def main():
                 'beta': 0. if args.pure else BETA,
                 'method': 'GRPO-style: group-relative advantage, PPO clip, replayed updates'
                           + ('' if args.pure else ', annealed KL(pi || softmax(guidance bias))')}
+    if not args.entropy_coef:
+        protocol.pop('entropy_coef')  # runs started before --entropy-coef existed stay resumable
     state = dict(epoch=0)
     if checkpoint.exists():
         saved = torch.load(checkpoint, map_location='cpu', weights_only=False)
@@ -194,7 +207,8 @@ def main():
         print(f'epoch={epoch} lam={lam:.4f} reward={mean("reward"):.4f} best={mean("best_rollout_reward"):.4f} '
               f'vehicles={mean("vehicles"):.2f} late={mean("total_late"):.0f} unserved={mean("unserved"):.2f} '
               f'clip={np.mean([u["clip_fraction"] for u in last]):.3f} '
-              f'approx_kl={np.mean([u["approx_kl"] for u in last]):.4f} sec={time.monotonic()-start:.1f}', flush=True)
+              f'approx_kl={np.mean([u["approx_kl"] for u in last]):.4f} '
+              f'ent={np.mean([u.get("entropy_per_step", float("nan")) for u in last]):.3f} sec={time.monotonic()-start:.1f}', flush=True)
     net.eval()
     from experiments.fleet_pomo_kl.train import episode
     with torch.no_grad():
