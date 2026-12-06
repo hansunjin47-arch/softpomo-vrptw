@@ -93,7 +93,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('operation',choices=('preview','train-cache','test'))
     parser.add_argument('--arm',choices=ARMS,required=True)
-    parser.add_argument('--out',type=Path,default=Path('result/ontology_rag'))
+    parser.add_argument('--out',type=Path,default=Path('result/ontology_rag_rl_history'))
     parser.add_argument('--checkpoint',type=Path)
     parser.add_argument('--allow-paid',action='store_true')
     args=parser.parse_args()

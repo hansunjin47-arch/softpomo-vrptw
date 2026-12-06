@@ -8,7 +8,7 @@ one Train20 case when an event is public. Both omit previous confidence.
 
 `train20.json` contains 10 rain and 10 accident reference runs using a frozen
 Pure AC seed 46 and the Train-history LKH-3 plan. Historical solutions and
-per-customer lateness are payloads only. Search uses observable features,
+per-customer lateness are payloads only. The prompt exposes only the Pure AC history. LKH-3 is retained for external evaluation and is excluded from both training and test requests. Search uses observable features,
 same event type, equal-weight normalized distances and name tie-breaks.
 Training queries exclude their own case. Offline accident caches have no
 live fleet state and activate at disclosure. Test refresh queries use the
@@ -30,7 +30,7 @@ require a configured OpenRouter account for paid cache misses.
 foreach ($arm in 'raw','rag') {
     python -m experiments.ontology_rag.run train-cache --arm $arm --allow-paid
     if ($LASTEXITCODE) { break }
-    python -m experiments.fleet_pomo_kl.train --confidence-cache "result/ontology_rag/$arm" --out "result/pomo_$arm" --kl-coef 0.1 --kl-anneal-epochs 1000 --batch 16
+    python -m experiments.fleet_pomo_kl.train --confidence-cache "result/ontology_rag_rl_history/$arm" --out "result/pomo_rl_history_$arm" --kl-coef 0.1 --kl-anneal-epochs 1000 --batch 16
     if ($LASTEXITCODE) { break }
 }
 ```
@@ -41,6 +41,6 @@ The learner consumes local cached scores only. The online evaluator can make
 paid requests when explicitly enabled.
 
 ```powershell
-python -m experiments.ontology_rag.run test --arm raw --checkpoint result/pomo_raw/checkpoint.pt --allow-paid
-python -m experiments.ontology_rag.run test --arm rag --checkpoint result/pomo_rag/checkpoint.pt --allow-paid
+python -m experiments.ontology_rag.run test --arm raw --checkpoint result/pomo_rl_history_raw/checkpoint.pt --allow-paid
+python -m experiments.ontology_rag.run test --arm rag --checkpoint result/pomo_rl_history_rag/checkpoint.pt --allow-paid
 ```

@@ -27,6 +27,8 @@ class PromptIsolation(unittest.TestCase):
                     self.assertNotIn("historical_case",b)
                 else:
                     source=b.pop("historical_case")
+                    self.assertEqual(set(source["solutions"]), {"Pure RL"})
+                    self.assertNotIn("LKH", json.dumps(source).upper())
                     self.assertNotEqual(source["name"],case["name"])
                     self.assertEqual(source["public_event"]["event_type"],event["event_type"])
                 self.assertEqual(a,b)

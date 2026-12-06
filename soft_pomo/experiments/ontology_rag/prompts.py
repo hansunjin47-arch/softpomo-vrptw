@@ -52,7 +52,7 @@ def request(arm, library, template, target, events, *, stage, clock, fleet=None)
                 for g in groups if (hits := affected.intersection(g["customers"]))]
             case, _ = retrieve(library["cases"], dict(fixed,groups=groups),e,fleet,target)
             ctx["historical_case"] = dict(name=case["name"], public_event=case["event"],
-                solutions=case["solutions"], stop_columns=["customer","service_start_min","lateness_min"],
+                solutions={"Pure RL": case["solutions"]["Pure RL"]}, stop_columns=["customer","service_start_min","lateness_min"],
                 depot_return_columns=["arrival_min","lateness_min"])
             if fleet is not None:
                 ctx["historical_case"]["fleet_at_disclosure"] = case["snapshot"]
