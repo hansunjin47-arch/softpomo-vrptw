@@ -1,0 +1,46 @@
+# RC101 raw-only versus ontology-guided case retrieval
+
+Run from the repository's `soft_pomo` directory. Both arms use the same GPT-5.4
+provider template, objective (100/1/5), customer-keyed output and downstream
+NEW/routing guidance (5/5). Raw sends current observable facts and task instructions.
+RAG additionally sends group/anchor and exposure/window relations, and retrieves
+one Train20 case when an event is public. Both omit previous confidence.
+
+`train20.json` contains 10 rain and 10 accident reference runs using a frozen
+Pure AC seed 46 and the Train-history LKH-3 plan. Historical solutions and
+per-customer lateness are payloads only. Search uses observable features,
+same event type, equal-weight normalized distances and name tie-breaks.
+Training queries exclude their own case. Offline accident caches have no
+live fleet state and activate at disclosure. Test refresh queries use the
+evaluated actor's actual snapshot. Before disclosure neither arm retrieves
+an accident. The static group relation is available to RAG throughout.
+
+Preview both arms (21 requests each, no API calls):
+
+```powershell
+python -m experiments.ontology_rag.run preview --arm raw
+python -m experiments.ontology_rag.run preview --arm rag
+python -m unittest experiments.ontology_rag.test_prompts
+```
+
+Generate separate caches and train matching POMO models. These commands
+require a configured OpenRouter account for paid cache misses.
+
+```powershell
+foreach ($arm in 'raw','rag') {
+    python -m experiments.ontology_rag.run train-cache --arm $arm --allow-paid
+    if ($LASTEXITCODE) { break }
+    python -m experiments.fleet_pomo_kl.train --confidence-cache "result/ontology_rag/$arm" --out "result/pomo_$arm" --kl-coef 0.1 --kl-anneal-epochs 1000 --batch 16
+    if ($LASTEXITCODE) { break }
+}
+```
+
+For the frozen-policy intervention, pass the same compatible checkpoint to
+both arms. For end-to-end comparison, pass each arm's own epoch-1000 checkpoint.
+The learner consumes local cached scores only. The online evaluator can make
+paid requests when explicitly enabled.
+
+```powershell
+python -m experiments.ontology_rag.run test --arm raw --checkpoint result/pomo_raw/checkpoint.pt --allow-paid
+python -m experiments.ontology_rag.run test --arm rag --checkpoint result/pomo_rag/checkpoint.pt --allow-paid
+```

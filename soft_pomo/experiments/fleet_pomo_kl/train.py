@@ -106,6 +106,7 @@ def main():
     p.add_argument('--kl-anneal-epochs', type=int, default=500)
     p.add_argument('--epochs', type=int, default=1000)
     p.add_argument('--batch', type=int, default=8)
+    p.add_argument('--confidence-cache', help='Use a separately generated guidance cache')
     p.add_argument('--rollouts', type=int, default=100)
     p.add_argument('--cases', type=int, default=20)
     p.add_argument('--no-amp', dest='amp', action='store_false')
@@ -116,7 +117,7 @@ def main():
     args.out.mkdir(exist_ok=True, parents=True)
     random.seed(46)
     torch.manual_seed(46)
-    _, source, _, cfg, Env = setup(5, portable=True)
+    _, source, _, cfg, Env = setup(5, portable=True, confidence_cache=args.confidence_cache)
     data_module.SOURCE = source
     params = cfg['environment']
     items = {row['name']: load(row) for row in read(source/'split.json')['train'][:args.cases]}
@@ -126,6 +127,14 @@ def main():
     checkpoint = args.out/'checkpoint.pt'
     protocol = {**vars(args), 'out': str(args.out), 'seed': 46, 'objective': [100, 1, 5], 'beta': BETA,
                 'method': 'POMO shared baseline (concurrent env) + annealed KL(pi || softmax(guidance bias))'}
+    if args.confidence_cache is None:
+        protocol.pop('confidence_cache')
+    else:
+        import hashlib
+        folder = Path(args.confidence_cache)
+        protocol['confidence_cache'] = hashlib.sha256(b''.join(
+            (folder/'train_cache'/(row['name']+'.json')).read_bytes()
+            for row in read(source/'split.json')['train'])).hexdigest()
     if args.pure:
         protocol.update(beta=0., method='Pure RL: POMO shared baseline (concurrent env), no guidance')
     else:

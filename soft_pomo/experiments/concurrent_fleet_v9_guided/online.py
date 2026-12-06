@@ -69,7 +69,8 @@ class OnlineTestEnv(GuidedFleetEnv):
 
 @torch.no_grad()
 def evaluate_instance(model, inst, params, groups, reports, *, template, client,
-                      beta=5., group_source='fixed_instance', out=None, amp=True):
+                      beta=5., group_source='fixed_instance', out=None, amp=True,
+                      request_builder=None, env_class=None):
     """No test reference simulation. Model and checkpoint are supplied by caller.
 
     API latency pauses the simulator clock; no wall-time delay is modelled.
@@ -79,7 +80,8 @@ def evaluate_instance(model, inst, params, groups, reports, *, template, client,
     previous = None
     def ask(env=None):
         nonlocal previous
-        request = build_test_request(inst, params, groups, reports, template=template,
+        builder = build_test_request if request_builder is None else request_builder
+        request = builder(inst, params, groups, reports, template=template,
             beta=beta, env=env, previous_confidence=previous, group_source=group_source)
         context = json.loads(request['messages'][1]['content'])
         payload = client(request) if context['selectable_customers'] else {'confidence': {}}
@@ -95,7 +97,7 @@ def evaluate_instance(model, inst, params, groups, reports, *, template, client,
     def refresh(env, disclosure):
         env.update_event_confidence(ask(env), revealed_at_min=disclosure,
                                     effective_time_min=float(env.time[0]))
-    env = OnlineTestEnv(inst, 1, params, device, groups=groups, scores=scores, beta=beta,
+    env = (env_class or OnlineTestEnv)(inst, 1, params, device, groups=groups, scores=scores, beta=beta,
                         reports=reports, on_disclosure=refresh)
     was_training = model.training
     history = []
