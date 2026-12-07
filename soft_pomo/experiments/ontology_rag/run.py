@@ -62,7 +62,7 @@ def evaluate(args, split, library, template, dest, client):
     cfg=read(ROOT/'experiment_inputs/fleet_context/config_l5.json')
     ckpt=torch.load(args.checkpoint,map_location='cpu',weights_only=False)
     protocol=ckpt['protocol']
-    assert protocol['objective']==[100,1,5] and protocol['beta']==5 and ckpt['state']['epoch']==1000
+    assert protocol['objective']==[100,1,5] and protocol['beta']==5 and ckpt['state']['epoch']==(20000 // protocol['cases'] if protocol.get('match_train20_budget') else 1000)
     model=FleetContextKimPolicy(**cfg['model']).cuda().eval()
     model.load_state_dict(ckpt['model'])
     fingerprint=hashlib.sha256(args.checkpoint.read_bytes())

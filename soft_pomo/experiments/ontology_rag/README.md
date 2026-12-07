@@ -44,3 +44,25 @@ paid requests when explicitly enabled.
 python -m experiments.ontology_rag.run test --arm raw --checkpoint result/pomo_rl_history_raw/checkpoint.pt --allow-paid
 python -m experiments.ontology_rag.run test --arm rag --checkpoint result/pomo_rl_history_rag/checkpoint.pt --allow-paid
 ```
+
+## Train80 with the Train20 update budget
+
+From the repository's soft_pomo directory in the existing CUDA Python environment:
+
+```powershell
+python -m experiments.ontology_rag.train80 --check
+python -u -m experiments.ontology_rag.train80 --allow-paid
+```
+
+The offline check prints the exact training cache misses. The archive includes the nested
+Train80 (40 rain and 40 accident), legacy Test80, and 41 reusable GPT responses from Train40.
+The second command uses OPENROUTER_API_KEY for missing responses, trains from seed 46 and
+then evaluates the actual online legacy Test80. With an empty local cache, 40 additional
+training responses are needed. Test80 can require additional rain responses and accident
+refreshes at the observed fleet state. Run the same command to resume from the last
+completed epoch. Results are under result/ontology_rag_train80_lib20_s46.
+
+Library20, top-1, vehicle/travel/late weights 100/1/5, NEW/routing bias 5/5, KL 0.1,
+batch 16 and 100 rollouts match Train20. Each of 250 epochs consumes all 80 scenarios.
+The optimizer attempts 20,000 updates and collects 32 million rollouts. KL, learning
+rate and exploration advance on the original 20-update clock.

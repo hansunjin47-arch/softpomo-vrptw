@@ -111,22 +111,39 @@ def main():
     p.add_argument('--cases', type=int, default=20)
     p.add_argument('--no-amp', dest='amp', action='store_false')
     p.add_argument('--pure', action='store_true', help='Pure RL: no guidance bias, no KL (requires --kl-coef 0)')
+    p.add_argument('--train-dataset', dest='train_dataset', help='Train on the full supplied split each epoch')
+    p.add_argument('--match-train20-budget', action='store_true',
+                   help='Use the Train20 schedule every 20 case updates')
     args = p.parse_args()
+    if args.match_train20_budget and not (args.train_dataset and args.epochs * args.cases == 20000 and args.kl_anneal_epochs == 1000):
+        p.error('Matching Train20 requires 20000 case updates and 1000 reference schedule epochs')
+    if args.train_dataset:
+        if args.cases not in (40, 80) or not args.confidence_cache:
+            p.error('A custom split requires --cases 40 or 80, a separate confidence cache')
     if args.pure and args.kl_coef != 0:
         raise ValueError('--pure has no LLM prior; use --kl-coef 0')
     args.out.mkdir(exist_ok=True, parents=True)
     random.seed(46)
     torch.manual_seed(46)
-    _, source, _, cfg, Env = setup(5, portable=True, confidence_cache=args.confidence_cache)
+    _, source, _, cfg, Env = setup(5, portable=True, confidence_cache=args.confidence_cache, dataset=args.train_dataset)
     data_module.SOURCE = source
     params = cfg['environment']
-    items = {row['name']: load(row) for row in read(source/'split.json')['train'][:args.cases]}
+    train_rows = read(source/'split.json')['train'][:args.cases]
+    if args.train_dataset and len(read(source/'split.json')['train']) != args.cases:
+        raise ValueError('Requested case count differs from full training split')
+    items = {row['name']: load(row) for row in train_rows}
     net = (FleetContextPolicy if args.pure else FleetContextKimPolicy)(**cfg['model']).cuda()
     opt = torch.optim.Adam(net.parameters(), lr=1e-4)
     scaler = torch.amp.GradScaler('cuda', enabled=args.amp)
     checkpoint = args.out/'checkpoint.pt'
     protocol = {**vars(args), 'out': str(args.out), 'seed': 46, 'objective': [100, 1, 5], 'beta': BETA,
                 'method': 'POMO shared baseline (concurrent env) + annealed KL(pi || softmax(guidance bias))'}
+    if not args.match_train20_budget:
+        protocol.pop('match_train20_budget')
+    if not args.train_dataset:
+        protocol.pop('train_dataset')
+    else:
+        protocol['sampling'] = 'full shuffled train split per epoch'
     if args.confidence_cache is None:
         protocol.pop('confidence_cache')
     else:
@@ -154,13 +171,15 @@ def main():
         start = time.monotonic()
         names = list(items)
         random.shuffle(names)
-        lam = args.kl_coef*max(0., 1-(epoch-1)/max(1, args.kl_anneal_epochs))
-        for group in opt.param_groups:
-            group['lr'] = 1e-4*(1-max(0, epoch-500)*.9/500)
         net.train()
-        net.new_customer_epsilon = .05-.04*min(1, (epoch-1)/999)
         rows = []
-        for name in names:
+        for index, name in enumerate(names):
+            update_index = (epoch - 1) * len(names) + index
+            schedule_epoch = 1 + update_index // 20 if args.match_train20_budget else epoch
+            lam = args.kl_coef * max(0., 1 - (schedule_epoch - 1) / max(1, args.kl_anneal_epochs))
+            for group in opt.param_groups:
+                group['lr'] = 1e-4 * (1 - max(0, schedule_epoch - 500) * .9 / 500)
+            net.new_customer_epsilon = .05 - .04 * min(1, (schedule_epoch - 1) / 999)
             env = Env(items[name][0], args.batch*args.rollouts, params, device='cuda')
             row, (pg, kl) = episode(net, env, items[name], args.batch, args.rollouts, args.amp,
                                     guided=not args.pure, kl_grad=lam > 0)
