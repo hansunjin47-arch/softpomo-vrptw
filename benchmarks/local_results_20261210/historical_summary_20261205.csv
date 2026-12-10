@@ -1,0 +1,36 @@
+﻿case,method,seed,late_weight,reward,vehicles,travel_time,total_late,unserved,source
+c101,capacity_decay Proposed,42,5,-2.4733070611953734,11.0,943.9088882446289,1.2628414154052734,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\c101_newhead_v100_s42\test_gpt54\summary.json
+c101,capacity_decay Proposed,43,5,-2.4730796188116075,11.0,943.7203521728516,1.2628414154052734,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\c101_newhead_v100_s43\test_gpt54\summary.json
+c101,capacity_decay Proposed,44,5,-2.4835485458374023,11.0,952.5475425720215,1.2330265045166016,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\c101_newhead_v100_s44\test_gpt54\summary.json
+c101,capacity_decay Pure,42,5,-2.286752703785896,10.0,881.4380851745606,2.8285457611083986,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\c101_pure_v100_s42\test_pure\summary.json
+c101,capacity_decay Pure,43,5,-2.287406030297279,10.0,879.8263732910157,3.259200668334961,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\c101_pure_v100_s43\test_pure\summary.json
+c101,capacity_decay Pure,44,5,-2.2835680723190306,10.0,874.5816604614258,3.6718563079833983,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\c101_pure_v100_s44\test_pure\summary.json
+r101,capacity_decay Proposed,42,5,-2.1815537393093107,18.0,1679.7137023925782,24.31905245780945,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\r101_newhead_v100_s42\test_gpt54\summary.json
+r101,capacity_decay Proposed,43,5,-2.1834284871816636,18.0,1705.9689407348633,19.686958742141723,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\r101_newhead_v100_s43\test_gpt54\summary.json
+r101,capacity_decay Proposed,44,5,-2.2192996054887772,19.0,1705.013735961914,11.721218538284301,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\r101_newhead_v100_s44\test_gpt54\summary.json
+r101,capacity_decay Pure,42,5,-2.229424437880516,19.0,1745.1836364746093,7.030059146881103,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\r101_pure_v100_s42\test_pure\summary.json
+r101,capacity_decay Pure,43,5,-2.1821244239807127,17.5,1667.2590713500977,36.998373699188235,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\r101_pure_v100_s43\test_pure\summary.json
+r101,capacity_decay Pure,44,5,-2.210567778348923,19.0,1711.7509780883788,7.490864944458008,0.0,softpomo-vrptw\soft_pomo\result\capacity_decay_20261118\r101_pure_v100_s44\test_pure\summary.json
+c101,max_confidence_head,42,5,-2.552349027991295,11.0,994.2214569091797,4.3045391082763675,0.0,softpomo-vrptw\soft_pomo\result\max_confidence_head\c101_newhead_v100_s42\test_gpt54\summary.json
+c101,max_confidence_head,43,5,-2.285043406486511,10.0,876.3447509765625,3.5638301849365233,0.0,softpomo-vrptw\soft_pomo\result\max_confidence_head\c101_newhead_v100_s43\test_gpt54\summary.json
+c101,max_confidence_head,44,5,-2.6462583601474763,12.0,975.5066764831543,3.616535186767578,0.0,softpomo-vrptw\soft_pomo\result\max_confidence_head\c101_newhead_v100_s44\test_gpt54\summary.json
+c101,max_confidence_head,45,5,-36.776286685466765,9.3875,1047.0804557800293,4508.299673843384,1.4375,softpomo-vrptw\soft_pomo\result\max_confidence_head\c101_newhead_v100_s45\test_gpt54\summary.json
+c101,max_confidence_head,46,5,-3.706359812617302,9.9875,881.6196640014648,103.69329490661622,0.1625,softpomo-vrptw\soft_pomo\result\max_confidence_head\c101_newhead_v100_s46\test_gpt54\summary.json
+c101,new_head,42,5,-2.2899230837821962,10.0,871.2264633178711,5.396480941772461,0.0,softpomo-vrptw\soft_pomo\result\new_head\c101_newhead_v100_s42\test_gpt54\summary.json
+r101,new_head,42,5,-2.2030226409435274,19.0,1702.666130065918,6.816734170913696,0.0,softpomo-vrptw\soft_pomo\result\new_head\r101_newhead_v100_s42\test_gpt54\summary.json
+rc101,RL+LKH example,44,10,-2.237057527899742,16.525,1836.2347473144532,30.743986225128175,0.0,softpomo-vrptw-rc-l10\soft_pomo\result\rc_rl_lkh_v100_l10_s44\test_gpt54\summary.json
+rc101,RL+LKH example,45,10,-2.1156408205628394,16.0375,1774.4167617797852,21.196974563598634,0.0,softpomo-vrptw-rc-l10\soft_pomo\result\rc_rl_lkh_v100_l10_s45\test_gpt54\summary.json
+rc101,RL+LKH example,46,10,-2.373651769757271,16.0375,1841.697132873535,58.25210456848144,0.0,softpomo-vrptw-rc-l10\soft_pomo\result\rc_rl_lkh_v100_l10_s46\test_gpt54\summary.json
+c101,AC pure,46,5,-2.3014596462249757,10.0,880.6875419616699,5.416887283325195,0.0,softpomo-vrptw-rl-review\soft_pomo\result\ac_v2_cr_l5_s46_20261128\test80_gpt54_20261130\comparison.json
+r101,AC pure,46,5,-2.251607510447502,19.0,1715.0723220825196,20.3762629032135,0.0,softpomo-vrptw-rl-review\soft_pomo\result\ac_v2_cr_l5_s46_20261128\test80_gpt54_20261130\comparison.json
+c101,AC proposed,46,5,-2.3930930972099302,10.5,922.3799591064453,2.270121383666992,0.0,softpomo-vrptw-rl-review\soft_pomo\result\ac_v2_cr_l5_s46_20261128\test80_gpt54_20261130\comparison.json
+r101,AC proposed,46,5,-2.1941964477300644,18.0,1686.8143341064454,27.07302508354187,0.0,softpomo-vrptw-rl-review\soft_pomo\result\ac_v2_cr_l5_s46_20261128\test80_gpt54_20261130\comparison.json
+c101,POMO proposed,46,5,-2.628656268119812,12.0,973.3423110961915,1.1311939239501954,0.0,softpomo-vrptw-kl-review\soft_pomo\result\pomo_kl_cr_l5_s46_20261130\test80_gpt54\comparison.json
+r101,POMO proposed,46,5,-2.317308247089386,20.0,1723.588150024414,20.364857530593873,0.0,softpomo-vrptw-kl-review\soft_pomo\result\pomo_kl_cr_l5_s46_20261130\test80_gpt54\comparison.json
+c101,POMO pure,46,5,-2.4781734496355057,11.0,945.2074653625489,1.8099157333374023,0.0,softpomo-vrptw-kl-review\soft_pomo\result\pomo_pure_cr_l5_s46_20261130\test80_pure\comparison.json
+r101,POMO pure,46,5,-2.2220423817634583,19.0,1737.2223678588866,6.1850484848022464,0.0,softpomo-vrptw-kl-review\soft_pomo\result\pomo_pure_cr_l5_s46_20261130\test80_pure\comparison.json
+rc101,KL all last,46,5,-2.1343601763248445,17.0,1811.73759765625,22.032939529418947,0.0,rc101_pomo_kl01_all_last500_s46\test80_gpt54\summary.json
+rc101,KL0 guided,46,5,-2.1564996153116227,17.0,1845.678987121582,22.758545112609863,0.0,rc101_pomo_kl01_dispatch_first500_s46\test80_kl0_gpt54\summary.json
+rc101,LKH-3,,5,-2.1548141832124594,18,1772.5954006017023,16.803305520136217,0,softpomo-vrptw\soft_pomo\benchmarks\concurrent_mask_l5_20261114\runs.json
+r101,LKH-3,,5,-2.3288768459107123,21,1731.2961906930939,2.6427413072619728,0,softpomo-vrptw\soft_pomo\benchmarks\concurrent_mask_l5_20261114\runs.json
+c101,LKH-3,,5,-2.4511992500288233,11,926.8139996436756,1.0166213350434816,0,softpomo-vrptw\soft_pomo\benchmarks\concurrent_mask_l5_20261114\runs.json
