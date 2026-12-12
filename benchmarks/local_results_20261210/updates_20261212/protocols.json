@@ -1,0 +1,109 @@
+{
+  "proposed_raw_train80_l5_s46": {
+    "objective": [
+      100,
+      1,
+      5
+    ],
+    "seed": 46,
+    "train_cases": 80,
+    "epochs": 250,
+    "batch": 16,
+    "rollouts": 100,
+    "kl_coef": 0.1,
+    "beta": 5.0,
+    "reference_checkpoint_sha256": "",
+    "train_complete": true,
+    "test_complete": true,
+    "result_sha256": "7eee1fd11047d5578873e68ec2525cefbbb65eaa93e7bf69d97873e6a6e7efa0"
+  },
+  "pure_train80_l1_s46": {
+    "objective": [
+      100,
+      1,
+      1
+    ],
+    "seed": 46,
+    "train_cases": 80,
+    "epochs": 250,
+    "batch": 16,
+    "rollouts": 100,
+    "kl_coef": 0.0,
+    "beta": 0.0,
+    "reference_checkpoint_sha256": "",
+    "train_complete": true,
+    "test_complete": true,
+    "result_sha256": "2530630fe75c26ea9a994e4441e240b18eb9b6a25890ce0860eda98fac023bcd"
+  },
+  "subgraph_train80_lib80_matched_l1_s46": {
+    "objective": [
+      100,
+      1,
+      1
+    ],
+    "seed": 46,
+    "train_cases": 80,
+    "epochs": 250,
+    "batch": 16,
+    "rollouts": 100,
+    "kl_coef": 0.1,
+    "beta": 5.0,
+    "reference_checkpoint_sha256": "782b31056a426a1adbca3121d128700bad1c80f003a05978d7b1d8c98ddac59e",
+    "train_complete": true,
+    "test_complete": true,
+    "result_sha256": "62d35fe4fdf309004e3bcd827ffedb33d14b81dd23ff8e9cbf627468a7a3e000"
+  },
+  "proposed_raw_train80_l2p5_s46": {
+    "objective": [
+      100,
+      1,
+      2.5
+    ],
+    "seed": 46,
+    "train_cases": 80,
+    "epochs": 250,
+    "batch": 16,
+    "rollouts": 100,
+    "kl_coef": 0.1,
+    "beta": 5.0,
+    "reference_checkpoint_sha256": "",
+    "train_complete": true,
+    "test_complete": true,
+    "result_sha256": "5ca49ed673ca68fb05b038fed05abf78f36f003065894d4b34af793a59818543"
+  },
+  "pure_train80_l2p5_s46": {
+    "objective": [
+      100,
+      1,
+      2.5
+    ],
+    "seed": 46,
+    "train_cases": 80,
+    "epochs": 250,
+    "batch": 16,
+    "rollouts": 100,
+    "kl_coef": 0.0,
+    "beta": 0.0,
+    "reference_checkpoint_sha256": "",
+    "train_complete": true,
+    "test_complete": true,
+    "result_sha256": "d94a160944631aef6787c7dd3c89f24d34aa6e71d3d5d8a84c2f71b3a3edb9f6"
+  },
+  "subgraph_train80_lib80_matched_l2p5_s46": {
+    "objective": [
+      100,
+      1,
+      2.5
+    ],
+    "seed": 46,
+    "train_cases": 80,
+    "epochs": 250,
+    "batch": 16,
+    "rollouts": 100,
+    "kl_coef": 0.1,
+    "beta": 5.0,
+    "reference_checkpoint_sha256": "30f5e2c3cdd8c33ff7552048be9d12fd768614520753d2d8f4f580f709dc8d49",
+    "train_complete": true,
+    "test_complete": false
+  }
+}

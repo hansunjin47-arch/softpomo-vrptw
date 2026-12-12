@@ -504,3 +504,15 @@ rc101_pomo_kl01_dispatch_first500_s46/runs/local_mask_fix_check/experiment.json,
 rc101_pomo_kl01_dispatch_first500_s46/runs/sj_kl_disp_first/experiment.json,experiment.json,,1000
 rc101_pomo_kl01_dispatch_first500_s46/test80_kl0_gpt54/protocol.json,protocol.json,,
 rc101_pomo_kl01_dispatch_first500_s46/test80_kl0_gpt54/status.json,status.json,complete,
+softpomo-vrptw/soft_pomo/result/proposed_raw_train80_l5_s46/train/complete.json,complete.json,training_complete,250
+softpomo-vrptw/soft_pomo/result/proposed_raw_train80_l5_s46/train/experiment.json,experiment.json,training_complete,250
+train80-late1/soft_pomo/result/pure_train80_l1_s46/train/complete.json,complete.json,training_complete,250
+train80-late1/soft_pomo/result/pure_train80_l1_s46/train/experiment.json,experiment.json,training_complete,250
+train80-late1/soft_pomo/result/subgraph_train80_lib80_matched_l1_s46/train/complete.json,complete.json,training_complete,250
+train80-late1/soft_pomo/result/subgraph_train80_lib80_matched_l1_s46/train/experiment.json,experiment.json,training_complete,250
+train80-late2p5/soft_pomo/result/proposed_raw_train80_l2p5_s46/train/complete.json,complete.json,training_complete,250
+train80-late2p5/soft_pomo/result/proposed_raw_train80_l2p5_s46/train/experiment.json,experiment.json,training_complete,250
+train80-late2p5/soft_pomo/result/pure_train80_l2p5_s46/train/complete.json,complete.json,training_complete,250
+train80-late2p5/soft_pomo/result/pure_train80_l2p5_s46/train/experiment.json,experiment.json,training_complete,250
+train80-late2p5/soft_pomo/result/subgraph_train80_lib80_matched_l2p5_s46/train/complete.json,complete.json,training_complete,250
+train80-late2p5/soft_pomo/result/subgraph_train80_lib80_matched_l2p5_s46/train/experiment.json,experiment.json,training_complete,250
