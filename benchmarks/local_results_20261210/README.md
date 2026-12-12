@@ -1,5 +1,7 @@
 ﻿# 로컬 VRPTW 실험 결과 · 2026-12-10
 
+[두 PC·서버 통합 Train80 결과와 역사 자료 색인](combined_20261212/README.md)
+
 다른 PC의 평가 결과와 비교하려면 [Test80 요약](test80_summary.csv)에서 benchmark, method, seed, late_weight를 선택하고 group을 ALL로 필터링하세요. [사례별 결과](test80_cases.csv)의 source가 같은 행을 선택한 뒤 상대 PC의 결과와 name으로 결합하면 같은 사건에서의 차이를 계산할 수 있습니다. reward는 클수록 좋고 이동시간과 지각의 단위는 분입니다.
 
 [12월 12일 추가된 λ=1, 2.5, 5 Train80 결과](updates_20261212/README.md)

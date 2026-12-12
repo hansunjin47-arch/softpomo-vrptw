@@ -1,0 +1,28 @@
+﻿family,late_weight,method,source,source_file,reward,vehicles,travel_time,total_late,unserved
+RC101,5.0,Scenario Top-1 RAG Train80 Library20,other PC,softpomo-vrptw/soft_pomo/result/ontology_rag_train80_lib20_s46/cache/test80/8eb5b66da66c/results.json,-2.0538393795490264,16.0,1782.395799255371,20.5733585357666,0.0
+RC101,5.0,Pure RL Train80,other PC,softpomo-vrptw/soft_pomo/result/pure_train80_s46/test80/results.json,-2.4140040427446365,21.0,1937.3102676391602,11.826744556427002,0.0
+RC101,5.0,Subgraph RAG Train80 Library80 (local Pure RL reference),other PC,subgraph-train40-lib40/soft_pomo/result/subgraph_rag_train80_lib80_localpure_s46/cache/test80/3e6d2d64aca2/results.json,-2.0604292452335358,16.0,1769.087757873535,25.471496200561525,0.0
+RC101,5.0,Proposed w/o ontology Train80,other PC,softpomo-vrptw/soft_pomo/result/proposed_raw_train80_l5_s46/cache/test80/f7c4a37af723/results.json,-2.024759642779827,15.5,1748.8822387695313,27.406707954406738,0.0
+RC101,1.0,Pure RL Train80,other PC,train80-late1/soft_pomo/result/pure_train80_l1_s46/test80/results.json,-1.893709133565426,14.0,1655.490769958496,158.03882999420165,0.0
+RC101,1.0,Subgraph RAG Train80 Library80,other PC,train80-late1/soft_pomo/result/subgraph_train80_lib80_matched_l1_s46/cache/test80/b6694b0fc316/results.json,-1.894495214521885,14.4875,1636.0235412597656,130.09002389907837,0.0
+RC101,2.5,Proposed w/o ontology Train80,other PC,train80-late2p5/soft_pomo/result/proposed_raw_train80_l2p5_s46/cache/test80/70fc710105c9/results.json,-1.996943362057209,15.5,1735.8556396484375,41.142914819717404,0.0
+RC101,2.5,Pure RL Train80,other PC,train80-late2p5/soft_pomo/result/pure_train80_l2p5_s46/test80/results.json,-2.003792454302311,16.0,1727.9349060058594,28.96021614074707,0.0
+RC101,2.5,Subgraph RAG Train80 Library80,other PC,train80-late2p5/soft_pomo/result/subgraph_train80_lib80_matched_l2p5_s46/cache/test80/305ff73dd358/results.json,-2.0836674347519875,16.0,1757.6791122436523,71.28004989624023,0.0
+RC101,1,LKH-3 (fixed Train80 history),local baseline,analysis/rc101_history_train80_20260929/results.json,-2.1785309341054755,19.0,1785.7064206516993,11.151647978587466,0.0
+RC101,2.5,LKH-3 (fixed Train80 history),local baseline,analysis/rc101_history_train80_20260929/results.json,-2.1883883087882188,19.0,1785.7064206516993,11.151647978587466,0.0
+RC101,5,LKH-3 (fixed Train80 history),local baseline,analysis/rc101_history_train80_20260929/results.json,-2.2048172665927908,19.0,1785.7064206516993,11.151647978587466,0.0
+RC101,10,LKH-3 (fixed Train80 history),local baseline,analysis/rc101_history_train80_20260929/results.json,-2.237675182201935,19.0,1785.7064206516993,11.151647978587466,0.0
+C101,5,LKH-3 (fixed Train80 history),local baseline,analysis/c101_train80_lkh_matched_20261211/results.json,-2.2943941946822206,10.0,896.1101503466977,1.1609946786364573,0.0
+C101,5,Pure POMO,server train / server test,server_export/cr101_train80_pure_subgraph20_s46_received/c101/runs/pure/test80/results.json,-2.4919295012950897,11.0,960.576815032959,1.0166324615478515,0.0
+C101,5,RL + LLM Raw,server train / local test,server_export/cr101_train80_pure_subgraph20_s46_received/c101/runs/matched_raw_l5/test80/results.json,-2.7176157981157303,12.5,1000.0997467041016,0.5281265258789063,0.0
+R101,5,LKH-3 (fixed Train80 history),local baseline,analysis/r101_train80_lkh_matched_20261211/results.json,-2.2643829567827125,20.0,1723.3034653721227,2.9479839369557075,0.0
+R101,5,Pure POMO,server train / server test,server_export/cr101_train80_pure_subgraph20_s46_received/r101/runs/pure/test80/results.json,-2.298444938659668,20.0,1755.22783203125,7.809049510955811,0.0
+R101,5,RL + LLM Raw,server train / local test,server_export/cr101_train80_pure_subgraph20_s46_received/r101/runs/matched_raw_l5/test80/results.json,-2.241030329465866,18.5,1666.897102355957,36.51920876502991,0.0
+RC101,5,RL + LLM Raw,this PC records,result/matched_raw_pomo_s46/train80/test/test80/77c7f8acf397/results.json,-2.0958465591073034,16.0,1789.056903076172,33.49794254302979,0.0
+RC101,5,Subgraph Library20 external Pure AC reference,this PC records,result/subgraph_rag_train80_lib20_s46/cache/test80/d03d900d91f0/results.json,-2.043264476954937,16.0,1776.6942153930663,18.124653911590578,0.0
+RC101,10,Pure POMO (Library80 reference),this PC records,result/rc101_train80_lib20_late10_s46/pure/test80/results.json,-2.363985174894333,20.0,1894.8979751586915,11.666664600372314,0.0
+RC101,10,Pure POMO repeat,this PC records,result/rc101_train80_late10_kl0_s46/pure/test80/results.json,-2.4631174176931383,21.0,1960.0938354492187,11.969310760498047,0.0
+RC101,10,RL + LLM Raw KL=0,this PC records,result/rc101_train80_late10_kl0_s46/raw/test80/results.json,-2.215452718734741,17.025,1862.8696456909179,19.414261054992675,0.0
+RC101,10,RL + LLM Raw KL=0.1,this PC records,result/rc101_train80_matched_raw_late10_s46/policy/test80/results.json,-2.136778162419796,16.55,1812.6198348999023,15.83856134414673,0.0
+RC101,10,Subgraph Library80 matched Pure POMO,this PC records,result/rc101_train80_lib80_purepomo_late10_s46/bias5/subgraph/test80/results.json,-2.306800566613674,16.875,1829.7838424682618,39.7241192817688,0.0
+RC101,10,Subgraph Library80 external Pure AC late5 reference,this PC records,result/rc101_train80_lib80_late10_s46/subgraph/test80/results.json,-2.209878207743168,17.4875,1830.2042053222656,17.10984888076782,0.0
