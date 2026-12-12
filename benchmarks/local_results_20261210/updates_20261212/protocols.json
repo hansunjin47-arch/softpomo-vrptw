@@ -104,6 +104,7 @@
     "beta": 5.0,
     "reference_checkpoint_sha256": "30f5e2c3cdd8c33ff7552048be9d12fd768614520753d2d8f4f580f709dc8d49",
     "train_complete": true,
-    "test_complete": false
+    "test_complete": true,
+    "result_sha256": "c33b996576191187ae1496e133263430f1a41de7c7fb2d534db9cc92233b21c2"
   }
 }

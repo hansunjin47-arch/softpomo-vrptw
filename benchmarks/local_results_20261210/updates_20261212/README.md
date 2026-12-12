@@ -9,6 +9,6 @@
 | 1 | Subgraph RAG Train80 Library80 | -1.8945 | 14.4875 | 1636.0235 | 130.0900 | 0.0000 |
 | 2.5 | Proposed w/o ontology Train80 | -1.9969 | 15.5000 | 1735.8556 | 41.1429 | 0.0000 |
 | 2.5 | Pure RL Train80 | -2.0038 | 16.0000 | 1727.9349 | 28.9602 | 0.0000 |
+| 2.5 | Subgraph RAG Train80 Library80 | -2.0837 | 16.0000 | 1757.6791 | 71.2800 | 0.0000 |
 
 - subgraph_train80_lib80_l1_s46 · 참조 가중치 불일치로 18 epoch에서 중단. 비교에서 제외.
-- subgraph_train80_lib80_matched_l2p5_s46 · 학습 완료, Test80 집계 대기.

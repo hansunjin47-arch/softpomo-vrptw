@@ -20,7 +20,7 @@
 
 ## 자료 구성
 
-- [test80_summary.csv](test80_summary.csv)에는 80개의 서로 다른 사례가 확인된 평가 48세트의 전체 평균과 사건별 평균이 있습니다. [test80_cases.csv](test80_cases.csv)에는 3,840개의 사례별 기록이 있습니다. LKH-3 재평가도 평가 세트에 포함합니다.
+- [test80_summary.csv](test80_summary.csv)에는 80개의 서로 다른 사례가 확인된 평가 49세트의 전체 평균과 사건별 평균이 있습니다. [test80_cases.csv](test80_cases.csv)에는 3,920개의 사례별 기록이 있습니다. LKH-3 재평가도 평가 세트에 포함합니다.
 - test_name_set_sha256은 정렬한 사례 이름을 줄바꿈으로 이어 계산한 SHA-256입니다. 같은 이름을 쓰면서 사건 강도가 달라진 실험이 있을 수 있으므로 파일 해시와 목적함수도 확인하세요. [rc101_splits.json](rc101_splits.json)에 최근 RC101의 분할별 이름과 입력 파일 해시를 담았습니다. 사건별 전용 Test80과 혼합 Test80은 별개입니다.
 - [training_by_epoch.csv](training_by_epoch.csv)는 로컬에 남아 있는 학습 로그에서 추출한 사례 또는 업데이트별 지표의 epoch 내 산술평균입니다. 중도 종료·진단 실행도 포함합니다. [run_records.csv](run_records.csv)와 각 ZIP의 완료 기록에서 단계와 설정을 확인할 수 있습니다.
 - 체크아웃 또는 실행 폴더 이름의 ZIP에는 보관된 설정, 수치 결과, 상태·완료 기록 및 진단 보고서가 들어 있습니다. [test80_action_histories.zip](test80_action_histories.zip)에는 방문 결정 이력이 저장돼 있던 실행의 시뮬레이터 시각과 선택 행동을 담았습니다.
