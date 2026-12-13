@@ -1,0 +1,319 @@
+[
+  {
+    "archive": "ACCIDENT_train_cache_fe10a6a1.zip",
+    "kind": "train_cache",
+    "count": 20,
+    "sources": [
+      "rc101_event_only_20261205/ACCIDENT/guidance"
+    ],
+    "train_order_sha256": "938719e0cd582dbcfce6e95bfe5e9c1a2645f43e5cc96dadde95bd0a09330e78"
+  },
+  {
+    "archive": "RAIN_train_cache_bea82391.zip",
+    "kind": "train_cache",
+    "count": 20,
+    "sources": [
+      "rc101_event_only_20261205/RAIN/guidance"
+    ],
+    "train_order_sha256": "d7295cda856050110b9fcd41ee36c83f455596a48704ca8abad392bb4c1b878b"
+  },
+  {
+    "archive": "b_guided_l5_train_cache_e69d6df4.zip",
+    "kind": "train_cache",
+    "count": 20,
+    "sources": [
+      "rc101_pomo_kl01_all_last500_s46/experiment_inputs/fleet_context/b_guided_l5",
+      "rc101_pomo_kl01_dispatch_first500_s46/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-kl-review/soft_pomo/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw/soft_pomo/experiment_inputs/fleet_context/b_guided_l5",
+      "subgraph-train40-lib40/soft_pomo/experiment_inputs/fleet_context/b_guided_l5",
+      "train80-late1/soft_pomo/experiment_inputs/fleet_context/b_guided_l5",
+      "train80-late2p5/soft_pomo/experiment_inputs/fleet_context/b_guided_l5"
+    ],
+    "train_order_sha256": "12bcdd1c76122b3a46d76b580eac6ae8ad14e14754c4ab44731959127a9856e1"
+  },
+  {
+    "archive": "rc_rl_lkh_v100_l10_train_cache_f74ac275.zip",
+    "kind": "train_cache",
+    "count": 20,
+    "sources": [
+      "softpomo-vrptw-rc-l10/soft_pomo/cache/rc_rl_lkh_v100_l10"
+    ],
+    "train_order_sha256": "9550ca81323ea4f44b42088cf39275e4945d0c67e064e6a6481bfaa1bc96b87a"
+  },
+  {
+    "archive": "c101_v100_train_cache_dd1c5eb5.zip",
+    "kind": "train_cache",
+    "count": 20,
+    "sources": [
+      "softpomo-vrptw/soft_pomo/cache/new_head/c101_v100"
+    ],
+    "train_order_sha256": "688c02de4f99e979d4078899ffab1cba494b45d2014b8731cc8c552791a9a962"
+  },
+  {
+    "archive": "r101_v100_train_cache_f395c76e.zip",
+    "kind": "train_cache",
+    "count": 20,
+    "sources": [
+      "softpomo-vrptw/soft_pomo/cache/new_head/r101_v100"
+    ],
+    "train_order_sha256": "edee0dd7768cd388866e7cb679b5ad70fbe85cf083e8e8879b72bdcbcab99897"
+  },
+  {
+    "archive": "ontology_rag_train80_lib20_s46_train_cache_2d5ae1a9.zip",
+    "kind": "train_cache",
+    "count": 80,
+    "sources": [
+      "softpomo-vrptw/soft_pomo/result/ontology_rag_train80_lib20_s46/cache"
+    ],
+    "train_order_sha256": "e3b68aba9f5c36f64aacacdced8fca481ba2aef249dcce1dd2091ddc9886ca7f"
+  },
+  {
+    "archive": "ontology_rag_train80_lib20_s46_responses_95b84305.zip",
+    "kind": "responses",
+    "count": 41,
+    "sources": [
+      "softpomo-vrptw/soft_pomo/result/ontology_rag_train80_lib20_s46/input"
+    ]
+  },
+  {
+    "archive": "ontology_rag_train80_lib80_s46_responses_67871f7b.zip",
+    "kind": "responses",
+    "count": 15,
+    "sources": [
+      "softpomo-vrptw/soft_pomo/result/ontology_rag_train80_lib80_s46/input"
+    ]
+  },
+  {
+    "archive": "proposed_raw_train80_l5_s46_train_cache_f0ac6e41.zip",
+    "kind": "train_cache",
+    "count": 80,
+    "sources": [
+      "softpomo-vrptw/soft_pomo/result/proposed_raw_train80_l5_s46/cache"
+    ],
+    "train_order_sha256": "a8664f5f5d3feaa6ae638ee5a7914f47a821232f331005dd53465b32421b0e09"
+  },
+  {
+    "archive": "subgraph_rag_train40_lib40_s46_train_cache_d105f1c2.zip",
+    "kind": "train_cache",
+    "count": 40,
+    "sources": [
+      "subgraph-train40-lib40/soft_pomo/result/subgraph_rag_train40_lib40_s46/cache"
+    ],
+    "train_order_sha256": "8ff84950d57c66f0e6959eace2fc1f7544367fa9c4a9ea447cdfcda795bba526"
+  },
+  {
+    "archive": "subgraph_rag_train80_lib80_localpure_s46_train_cache_0c419ac8.zip",
+    "kind": "train_cache",
+    "count": 80,
+    "sources": [
+      "subgraph-train40-lib40/soft_pomo/result/subgraph_rag_train80_lib80_localpure_s46/cache"
+    ],
+    "train_order_sha256": "ef2767bd85a23742b1588f57ff93b4c66c77c3a24115b714f5b4b175a9c1dbce"
+  },
+  {
+    "archive": "subgraph_train80_lib80_l1_s46_train_cache_fe703d92.zip",
+    "kind": "train_cache",
+    "count": 80,
+    "sources": [
+      "train80-late1/soft_pomo/result/subgraph_train80_lib80_l1_s46/cache"
+    ],
+    "train_order_sha256": "5169443430579aab6f827fd41e0953800f3e61da84dd30d6c13aa816d971dd86"
+  },
+  {
+    "archive": "subgraph_train80_lib80_matched_l1_s46_train_cache_6fc091bf.zip",
+    "kind": "train_cache",
+    "count": 80,
+    "sources": [
+      "train80-late1/soft_pomo/result/subgraph_train80_lib80_matched_l1_s46/cache"
+    ],
+    "train_order_sha256": "d07467461f4f2bd1732edc723c09f36872d5941206b272c181042ca09147ebf6"
+  },
+  {
+    "archive": "proposed_raw_train80_l2p5_s46_train_cache_4556f33a.zip",
+    "kind": "train_cache",
+    "count": 80,
+    "sources": [
+      "train80-late2p5/soft_pomo/result/proposed_raw_train80_l2p5_s46/cache"
+    ],
+    "train_order_sha256": "aec449ded0854d5f6eba5a16a8cc862f600c8e70e67b53fb27adc2797737240e"
+  },
+  {
+    "archive": "subgraph_train80_lib80_matched_l2p5_s46_train_cache_3ec47586.zip",
+    "kind": "train_cache",
+    "count": 80,
+    "sources": [
+      "train80-late2p5/soft_pomo/result/subgraph_train80_lib80_matched_l2p5_s46/cache"
+    ],
+    "train_order_sha256": "c11f4adfafda5946c72bb251d6d5935b4d2fb9831c4266fd16af32a42e8ba712"
+  },
+  {
+    "archive": "subgraph_after_pure_train_cache_e3ab933b.zip",
+    "kind": "train_cache",
+    "count": 80,
+    "sources": [
+      "train80-late2p5/soft_pomo/result/pomo_no_kl_l2p5_s46/subgraph_after_pure/cache"
+    ],
+    "train_order_sha256": "51515372446fbae900c30c60dae7c568580427f0e6c2208bee4bd52b9aa45202"
+  },
+  {
+    "archive": "b_guided_l5_train_cache_70650099.zip",
+    "kind": "train_cache",
+    "count": 20,
+    "sources": [
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_validation/continue_control_e8/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_validation/continue_family_e8/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_validation/continue_phase_e8/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_validation/critic_4epoch_r128/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_validation/rloo_4epoch_r128/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_validation/selected_e16/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v2_validation/b_context_final_smoke/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v2_validation/b_v2_default_2epochs/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v2_validation/b_v2_reservoir_2epochs/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v3_validation/attention_2epoch/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v3_validation/attention_8epoch/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v3_validation/control_8epoch/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v3_validation/egreedy_2epoch/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v3_validation/egreedy_n5_2epoch/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/attention_n10/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/current_trace_n10/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/n10_control/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/n1_exact/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/return_fixed_n10/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/single_case_fit/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/temporal_frozen_n10/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/temporal_n10/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/control_n10_matched_budget_e4/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/control_v3_pure_e8/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/dynamic_dense_pure_e8/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/dynamic_mse_pure_e8/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/dynamic_pure_e8/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/final_v9_fleet05_batch512_e4/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/fleet_dense_n10_pure_e8/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/fleet_dense_pure_e8/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/fleet_state_mse_n10_batch512_e4/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/fleet_state_mse_n10_budget/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_speed_validation/fast_resume_h5wk3fc_/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_speed_validation/fast_resume_h5wk3fc_/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_speed_validation/fast_resume_h5wk3fc_/warm/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_validation/resume_final_zfyj80l6/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_validation/resume_final_zfyj80l6/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/actor_rloo_validation/resume_final_zfyj80l6/warm/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v2_validation/resume_final_42ujvisf/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/alt_rl_v2_validation/resume_final_42ujvisf/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/alternative_temporal_history_single_case/run/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/alternative_temporal_single_case/run/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/alternative_temporal_train20/run/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/dueling_collection_202/compact/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/dueling_collection_202/dueling/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fifo_control_integration_cpu_9vbfz_97/fleet_dqn_v18/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fifo_control_integration_cpu_9vbfz_97/fleet_dqn_v21/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fifo_control_integration_cuda_9har4s00/fleet_dqn_v18/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fifo_control_integration_cuda_9har4s00/fleet_dqn_v21/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v10_resume_vce0on3i/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v10_resume_vce0on3i/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v11_resume_jx9wjvyu/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v11_resume_jx9wjvyu/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v13_resume__aecjt8t/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v13_resume__aecjt8t/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v14_resume_rgdk6jtz/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v14_resume_rgdk6jtz/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v15_resume_l0biu64k/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v15_resume_l0biu64k/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v16_resume_q78qpmez/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v16_resume_q78qpmez/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v17_resume_irge47z3/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v17_resume_irge47z3/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v17_resume_ljq1ymbq/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v17_resume_ljq1ymbq/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v17_resume_x9pawtcv/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v17_resume_x9pawtcv/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v17_resume_y5zetlz5/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v17_resume_y5zetlz5/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v18_resume_4x_60nd1/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v18_resume_4x_60nd1/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v18_resume_ijph1w1k/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v18_resume_ijph1w1k/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v19_resume_kqqkv7rv/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v19_resume_kqqkv7rv/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v19_resume_sypainsr/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v19_resume_sypainsr/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v20_resume__i404p4r/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v20_resume__i404p4r/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v20_resume_vdqe26pn/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v20_resume_vdqe26pn/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v21_resume_yzsu5akv/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v21_resume_yzsu5akv/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v22_resume_5rxbaq8j/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v22_resume_5rxbaq8j/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v23_resume_j_xbemgm/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/fleet_dqn_v23_resume_j_xbemgm/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/large_replay_control/fifo/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/large_replay_control/historical/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/large_single_case/run/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/lr_keep_fork_cpu_4s01fpiv/fifo_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/lr_keep_fork_cpu_4s01fpiv/fifo_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/lr_keep_fork_cpu_4s01fpiv/historical_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/lr_keep_fork_cpu_4s01fpiv/historical_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/lr_keep_fork_cuda_k93he4oa/fifo_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/lr_keep_fork_cuda_k93he4oa/fifo_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/lr_keep_fork_cuda_k93he4oa/historical_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/lr_keep_fork_cuda_k93he4oa/historical_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/one_step_history_10epoch/historical/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/one_step_history_10epoch/latest/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/phase_collection_202/phase/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/phase_replication205/compact/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/phase_replication205/phase/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/return_control_10epoch/control/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/return_control_10epoch/return_fixed/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/reuse_integration_cpu_bhgyde70/fleet_dqn_v17/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/reuse_integration_cpu_bhgyde70/fleet_dqn_v18/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/reuse_integration_cuda_z8vjqimc/fleet_dqn_v17/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/reuse_integration_cuda_z8vjqimc/fleet_dqn_v18/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/target_refresh_control/target_1000/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/target_refresh_control/target_100/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/target_refresh_replication_202/run/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/trace_resume_91yw33hx/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/trace_resume_91yw33hx/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v23_keep_fork_cpu_nwoh0m9n/fifo_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v23_keep_fork_cpu_nwoh0m9n/fifo_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v23_keep_fork_cpu_nwoh0m9n/historical_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v23_keep_fork_cpu_nwoh0m9n/historical_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v23_keep_fork_cuda_4fyoju78/fifo_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v23_keep_fork_cuda_4fyoju78/fifo_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v23_keep_fork_cuda_4fyoju78/historical_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v23_keep_fork_cuda_4fyoju78/historical_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v24_training_cpu_3ycu7sfb/compact_new/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v24_training_cpu_3ycu7sfb/compact_old/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v24_training_cpu_3ycu7sfb/dueling_full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v24_training_cpu_3ycu7sfb/dueling_split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v24_training_cuda_hx368an6/compact_new/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v24_training_cuda_hx368an6/compact_old/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v24_training_cuda_hx368an6/dueling_full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v24_training_cuda_hx368an6/dueling_split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_phase_keep_cpu_9t_67tag/compact_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_phase_keep_cpu_9t_67tag/compact_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_phase_keep_cpu_9t_67tag/phase_forked/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_phase_keep_cpu_9t_67tag/phase_native/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_training_cpu_c48iyo_i/compact_new/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_training_cpu_c48iyo_i/compact_old/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_training_cpu_c48iyo_i/phase_full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_training_cpu_c48iyo_i/phase_split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_training_cuda_jku5dw2i/compact_new/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_training_cuda_jku5dw2i/compact_old/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_training_cuda_jku5dw2i/phase_full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_normalize_200/v25_training_cuda_jku5dw2i/phase_split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v4_resume_nxvr68b0/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v4_resume_nxvr68b0/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v5_resume_8edqf_by/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v5_resume_8edqf_by/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v6_resume_tf1qoa9e/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v6_resume_tf1qoa9e/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v8_resume_by9oulji/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v8_resume_by9oulji/split/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v9_resume_p5dx666x/full/provenance/experiment_inputs/fleet_context/b_guided_l5",
+      "softpomo-vrptw-rl-review/soft_pomo/result/method_b_repair/v9_resume_p5dx666x/split/provenance/experiment_inputs/fleet_context/b_guided_l5"
+    ]
+  }
+]
