@@ -1,0 +1,23 @@
+{
+  "out": "C:\\Users\\owner\\Desktop\\VRPTW\\train80-late2p5\\soft_pomo\\result\\pomo_no_kl_l2p5_s46\\raw\\train",
+  "kl_coef": 0.0,
+  "kl_anneal_epochs": 1000,
+  "epochs": 250,
+  "batch": 16,
+  "confidence_cache": "aec449ded0854d5f6eba5a16a8cc862f600c8e70e67b53fb27adc2797737240e",
+  "rollouts": 100,
+  "cases": 80,
+  "amp": true,
+  "train_dataset": "C:\\Users\\owner\\Desktop\\VRPTW\\softpomo-vrptw\\soft_pomo\\result\\ontology_rag_train80_lib20_s46\\input\\dataset",
+  "match_train20_budget": true,
+  "late_weight": 2.5,
+  "seed": 46,
+  "objective": [
+    100,
+    1,
+    2.5
+  ],
+  "beta": 5.0,
+  "method": "POMO shared baseline (concurrent env) + annealed KL(pi || softmax(guidance bias))",
+  "sampling": "full shuffled train split per epoch"
+}
