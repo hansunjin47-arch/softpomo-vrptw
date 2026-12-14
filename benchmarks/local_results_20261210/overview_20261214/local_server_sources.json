@@ -1,0 +1,22 @@
+{
+  "columns": [
+    "reward",
+    "vehicles",
+    "travel_time",
+    "total_late",
+    "unserved"
+  ],
+  "paths": {
+    "C101_w2.5_lkh": "analysis/c101_train80_lkh_matched_20261211/results.json",
+    "C101_w2.5_pure": "server_export/cr101_train80_l2p5_pure_raw_s46_received/c101/runs/pure/test80/results.json",
+    "C101_w2.5_raw": "server_export/cr101_train80_l2p5_pure_raw_s46_received/c101/runs/raw/test80/results.json",
+    "C101_w5_subgraph": "result/cr101_subgraph_matched_lib80_l5_s46/c101/policy/test80/results.json",
+    "R101_w2.5_lkh": "analysis/r101_train80_lkh_matched_20261211/results.json",
+    "R101_w2.5_pure": "server_export/cr101_train80_l2p5_pure_raw_s46_received/r101/runs/pure/test80/results.json",
+    "R101_w5_subgraph": "result/cr101_subgraph_matched_lib80_l5_s46/r101/policy/test80/results.json",
+    "RC101_w5_subgraph_kl0": "result/rc101_train80_lib80_purepomo_late5_s46/kl0_bias5/subgraph/test80/results.json",
+    "RC101_w10_subgraph_kl0": "result/rc101_train80_lib80_purepomo_late10_s46/kl0_bias5/subgraph/test80/results.json",
+    "RC101_w5_pure_kl0": "result/rc101_train80_late5_kl0_s46/pure/test80/results.json",
+    "RC101_w5_raw_kl0": "result/rc101_train80_late5_kl0_s46/raw/test80/results.json"
+  }
+}

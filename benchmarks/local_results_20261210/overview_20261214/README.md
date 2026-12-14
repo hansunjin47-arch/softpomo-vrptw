@@ -4,16 +4,32 @@
 
 Train80의 차량·이동 가중치는 100·1이다. 같은 데이터·지각 가중치 안에서 비교하며 강우 전용과 사고 전용은 독립 평가다. RC101 Subgraph의 캐시 접두어는 학습 시나리오 순서로 계산한 SHA-256이다.
 
+이 PC·서버 수신분 대조로 Train80 Test80 완료 결과 11개를 보충했다. 다른 PC의 진행 표시는 09:08 KST 스냅샷이다. [추가 지표의 원본 경로와 열 순서](local_server_sources.json)
+
 | 구분 | 데이터 | 지각 λ | 방법 | Seed | 상태 | Reward ↑ | 차량 수 | 이동시간 | 총지각 | 미서비스 | 근거 |
 |---|---|---:|---|---:|---|---:|---:|---:|---:|---:|---|
+| Train80 | C101 | 2.5 | Raw · KL=0 | 46 | 제출 확인 · 285762_2, 현재 상태 미조회 | — | — | — | — | — | 서버 제출 기록 |
+| Train80 | C101 | 2.5 | Raw · KL=0.1 | 46 | 평가 완료 | -2.7175 | 12.50 | 1001.34 | 0.53 | 0.00 | [80건 원본](local_server_cases.json) |
+| Train80 | C101 | 2.5 | Pure POMO | 46 | 평가 완료 | -2.9226 | 12.00 | 1110.53 | 44.86 | 0.00 | [80건 원본](local_server_cases.json) |
+| Train80 | C101 | 2.5 | LKH-3 · 고정 Train80 경로 재채점 | — | 평가 완료 | -2.2909 | 10.00 | 896.11 | 1.16 | 0.00 | [80건 원본](local_server_cases.json) |
+| Train80 | C101 | 5 | Raw · KL=0 | 46 | 제출 확인 · 285762_0, 현재 상태 미조회 | — | — | — | — | — | 서버 제출 기록 |
+| Train80 | C101 | 5 | Subgraph Library80 · KL=0.1 | 46 | 평가 완료 | -2.6374 | 12.00 | 980.61 | 1.13 | 0.00 | [80건 원본](local_server_cases.json) |
 | Train80 | C101 | 5 | LKH-3 · 고정 Train80 경로 재채점 | — | 평가 완료 | -2.2944 | 10.00 | 896.11 | 1.16 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | C101 | 5 | Pure POMO | 46 | 평가 완료 | -2.4919 | 11.00 | 960.58 | 1.02 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | C101 | 5 | RL + LLM Raw | 46 | 평가 완료 | -2.7176 | 12.50 | 1000.10 | 0.53 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | C101 | 5 | Subgraph Library80 · KL=0 · 기존 캐시 6009db10 | 46 | **학습 진행 중** · 162/250 | — | — | — | — | — | [자료](../../confidence_caches/local_pc/README.md) |
+| Train80 | C101 | 10 | Pure POMO | 46 | 이전 제출 · 마지막 서버 조회 시 완료 파일 없음 | — | — | — | — | — | 서버 제출 기록 |
+| Train80 | R101 | 2.5 | Raw · KL=0.1 | 46 | 284073_3 · 이 PC 미수신 | — | — | — | — | — | 서버 제출 기록 |
+| Train80 | R101 | 2.5 | Raw · KL=0 | 46 | 제출 확인 · 285762_3, 현재 상태 미조회 | — | — | — | — | — | 서버 제출 기록 |
+| Train80 | R101 | 2.5 | Pure POMO | 46 | 평가 완료 | -2.1198 | 18.00 | 1661.28 | 15.25 | 0.00 | [80건 원본](local_server_cases.json) |
+| Train80 | R101 | 2.5 | LKH-3 · 고정 Train80 경로 재채점 | — | 평가 완료 | -2.2599 | 20.00 | 1723.30 | 2.95 | 0.00 | [80건 원본](local_server_cases.json) |
+| Train80 | R101 | 5 | Raw · KL=0 | 46 | 제출 확인 · 285762_1, 현재 상태 미조회 | — | — | — | — | — | 서버 제출 기록 |
+| Train80 | R101 | 5 | Subgraph Library80 · KL=0.1 | 46 | 평가 완료 | -2.2195 | 19.00 | 1696.63 | 13.48 | 0.00 | [80건 원본](local_server_cases.json) |
 | Train80 | R101 | 5 | LKH-3 · 고정 Train80 경로 재채점 | — | 평가 완료 | -2.2644 | 20.00 | 1723.30 | 2.95 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | R101 | 5 | Pure POMO | 46 | 평가 완료 | -2.2984 | 20.00 | 1755.23 | 7.81 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | R101 | 5 | RL + LLM Raw | 46 | 평가 완료 | -2.2410 | 18.50 | 1666.90 | 36.52 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | R101 | 5 | Subgraph Library80 · KL=0 · 기존 캐시 9b856d86 | 46 | **예약 대기** · 0/250 | — | — | — | — | — | [자료](../../confidence_caches/local_pc/README.md) |
+| Train80 | R101 | 10 | Pure POMO | 46 | 이전 제출 · 마지막 서버 조회 시 완료 파일 없음 | — | — | — | — | — | 서버 제출 기록 |
 | Train80 | RC101 | 1 | LKH-3 · 고정 Train80 경로 재채점 | — | 평가 완료 | -2.1785 | 19.00 | 1785.71 | 11.15 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | RC101 | 1 | Pure RL Train80 | 46 | 평가 완료 | -1.8937 | 14.00 | 1655.49 | 158.04 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | RC101 | 1 | Subgraph RAG Train80 Library80 · KL=0.1 | 46 | 평가 완료 | -1.8945 | 14.49 | 1636.02 | 130.09 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
@@ -25,6 +41,9 @@ Train80의 차량·이동 가중치는 100·1이다. 같은 데이터·지각 �
 | Train80 | RC101 | 2.5 | Subgraph Library80 · KL=0 · 기존 캐시 c11f4adf | 46 | **학습 진행 중** · 146/250 | — | — | — | — | — | [자료](../../confidence_caches/local_pc/README.md) |
 | Train80 | RC101 | 2.5 | Subgraph Library80 · KL=0 · 새 참조 캐시 51515372 | 46 | 평가 완료 | -2.0640 | 15.00 | 1720.52 | 112.76 | 0.00 | [자료](subgraph_after_pure_test80.json) |
 | Train80 | RC101 | 2.5 | Subgraph RAG Train80 Library80 · KL=0.1 · 캐시 c11f4adf | 46 | 평가 완료 | -2.0837 | 16.00 | 1757.68 | 71.28 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
+| Train80 | RC101 | 5 | Raw · KL=0 · 이 PC | 46 | 평가 완료 | -2.0995 | 16.50 | 1810.23 | 20.50 | 0.00 | [80건 원본](local_server_cases.json) |
+| Train80 | RC101 | 5 | Pure POMO · 이 PC 재실행 | 46 | 평가 완료 | -2.3499 | 19.00 | 1879.68 | 41.59 | 0.00 | [80건 원본](local_server_cases.json) |
+| Train80 | RC101 | 5 | Subgraph Library80 · KL=0 · 동일 학습 캐시 | 46 | 평가 완료 | -2.0703 | 15.06 | 1759.72 | 49.45 | 0.00 | [80건 원본](local_server_cases.json) |
 | Train80 | RC101 | 5 | LKH-3 · 고정 Train80 경로 재채점 | — | 평가 완료 | -2.2048 | 19.00 | 1785.71 | 11.15 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | RC101 | 5 | Pure RL Train80 | 46 | 평가 완료 | -2.4140 | 21.00 | 1937.31 | 11.83 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | RC101 | 5 | RAW · KL=0.1 | 46 | 평가 완료 | -2.0248 | 15.50 | 1748.88 | 27.41 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
@@ -32,6 +51,7 @@ Train80의 차량·이동 가중치는 100·1이다. 같은 데이터·지각 �
 | Train80 | RC101 | 5 | Scenario Top-1 RAG Train80 Library20 | 46 | 평가 완료 | -2.0538 | 16.00 | 1782.40 | 20.57 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | RC101 | 5 | Subgraph Library20 external Pure AC reference | 46 | 평가 완료 | -2.0433 | 16.00 | 1776.69 | 18.12 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | RC101 | 5 | Subgraph RAG Train80 Library80 (local Pure RL reference) · KL=0.1 | 46 | 평가 완료 | -2.0604 | 16.00 | 1769.09 | 25.47 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
+| Train80 | RC101 | 10 | Subgraph Library80 · KL=0 · 동일 학습 캐시 | 46 | 평가 완료 | -2.2318 | 18.00 | 1860.58 | 12.67 | 0.00 | [80건 원본](local_server_cases.json) |
 | Train80 | RC101 | 10 | LKH-3 · 고정 Train80 경로 재채점 | — | 평가 완료 | -2.2377 | 19.00 | 1785.71 | 11.15 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | RC101 | 10 | Pure POMO (Library80 reference) | 46 | 평가 완료 | -2.3640 | 20.00 | 1894.90 | 11.67 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
 | Train80 | RC101 | 10 | Pure POMO repeat | 46 | 평가 완료 | -2.4631 | 21.00 | 1960.09 | 11.97 | 0.00 | [자료](../combined_20261212/train80_summary.csv) |
