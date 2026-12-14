@@ -16,7 +16,7 @@ def sectors(coords):
     return (np.floor(((np.pi/2-angle+np.pi/8) % (2*np.pi))/(np.pi/4)).astype(int) % 8)
 
 
-def main(benchmark='rc101', output=None, seed=20260922, per_kind=50, case_prefix='P', diagnostics=True):
+def main(benchmark='rc101', output=None, seed=20260922, per_kind=50, case_prefix='P', diagnostics=True, kind_counts=None):
     out = output or ROOT/'data'/(benchmark+'_event_pilot_'+datetime.datetime.now().strftime('%Y%m%d_%H%M%S'))
     out.mkdir(exist_ok=False)
     print('OUTPUT',out,flush=True)
@@ -47,7 +47,7 @@ def main(benchmark='rc101', output=None, seed=20260922, per_kind=50, case_prefix
             'node_tw_open','node_tw_close','node_service','depot_demand','depot_tw_open','depot_tw_close','depot_service']
     unique=set()
     for kind in ['RAIN','ACCIDENT']:
-        for index in range(1,per_kind+1):
+        for index in range(1,(per_kind if kind_counts is None else kind_counts[kind])+1):
             for attempt in range(1,10001):
                 nsec=int(rng.integers(1,5)) if kind=='RAIN' else 1
                 anchor=int(rng.integers(0,8))
@@ -83,10 +83,10 @@ def main(benchmark='rc101', output=None, seed=20260922, per_kind=50, case_prefix
             manifest['cases'].append(dict(name=name,kind=kind,attempts=attempt,event=ev,sectors=region,
                 sector_names=[ge.SECTOR_NAMES[i] for i in region],tw_overlap_customers=touched,
                 file_sha256=sha(path)))
-    assert sha(src)==digest and len(unique)==2*per_kind
+    assert sha(src)==digest and len(unique)==(2*per_kind if kind_counts is None else sum(kind_counts.values()))
     write(out/'manifest.json',manifest)
     if not diagnostics:
-        print(f'GENERATED {2*per_kind}; route diagnostics not requested', flush=True)
+        print(f'GENERATED {len(unique)}; route diagnostics not requested', flush=True)
         return
     print(f'GENERATED {2*per_kind}; solving BASE LKH reference (60s)',flush=True)
     solver_raw=lkh.load_solomon(str(src))
