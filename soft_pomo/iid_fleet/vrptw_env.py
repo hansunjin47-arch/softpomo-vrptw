@@ -659,7 +659,7 @@ def _event_travel_mult(t_depart: float, node_a: int, node_b: int,
     return mult
 
 
-def _solution_stats(inst, routes):
+def _solution_stats(inst, routes, *, travel_realization=None):
     """Compute stats dict from routes for reuse in print/save.
 
     Timing uses event-aware travel times (via inst['preset_events']) so that
@@ -680,6 +680,9 @@ def _solution_stats(inst, routes):
     demands = np.concatenate([inst['depot_demand'].numpy() * cap, inst['node_demand'].numpy() * cap])
     preset_events = inst.get('preset_events', [])
 
+    factors = None if travel_realization is None else travel_realization.factors
+    if factors is not None and factors.shape != tt.shape:
+        raise ValueError("Travel realization and network dimensions differ")
     total_dist   = sum(tt[r[j], r[j+1]] for r in routes for j in range(len(r)-1))
     n_served     = sum(len(r) - 2 for r in routes)
     late_count   = 0
@@ -697,7 +700,7 @@ def _solution_stats(inst, routes):
         for s in stops:
             base_tt   = float(tt[prev, s])
             ev_mult   = _event_travel_mult(t, prev, s, preset_events)
-            travel    = base_tt * ev_mult
+            travel    = base_tt * (1. if factors is None else factors[prev, s]) * ev_mult
             total_travel_time += travel
             veh_travel_time += travel
             arrival   = t + travel
@@ -719,7 +722,7 @@ def _solution_stats(inst, routes):
             t, prev = depart, s
         ret_dist   = float(tt[prev, 0])
         ret_mult   = _event_travel_mult(t, prev, 0, preset_events)
-        ret_travel = ret_dist * ret_mult
+        ret_travel = ret_dist * (1. if factors is None else factors[prev, 0]) * ret_mult
         total_travel_time += ret_travel   # last-stop -> depot leg, previously dropped
         veh_travel_time += ret_travel
         arr_depot = t + ret_travel

@@ -38,3 +38,5 @@ python soft_pomo/iid_fleet/summarize_branches.py soft_pomo/iid_fleet/runs/c101/d
 ```
 
 Training and test traces record candidate logits, probabilities, choices and realized leg times. With pyarrow installed all trace tables use Parquet. probe_snapshots.py accepts the family, training scenario names, checkpoint paths and output path to compare multiple snapshots on exactly the same greedy reference trajectory. See each script's --help.
+
+Reproduce the C101, R101 and RC101 paired LKH-3 replay with python soft_pomo/iid_fleet/evaluate_lkh.py from the repository root. The evaluator verifies the Train80 planning matrix against the archived route plan, then replays the same routes on Test80 at CV 0 and 0.2. Results include paired differences and t-based 95% intervals in runs/lkh_cv02/summary.json.
