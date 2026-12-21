@@ -1,0 +1,823 @@
+{
+  "train": [
+    {
+      "name": "RC101_ACC_IID001",
+      "kind": "ACCIDENT",
+      "sha256": "ed46c4f1055d9f946038b3afbd4693a4f2843b4f398a5821957ed61b18eead79"
+    },
+    {
+      "name": "RC101_RAIN_IID001",
+      "kind": "RAIN",
+      "sha256": "d045df10e4fa008f9c28beec19790c3d8863276778710487f6f0f862dc783651"
+    },
+    {
+      "name": "RC101_RAIN_IID002",
+      "kind": "RAIN",
+      "sha256": "ff1856a9209ddafee667f951a103a24ac51d9d1008ce54994f0fdd9ce5587528"
+    },
+    {
+      "name": "RC101_ACC_IID002",
+      "kind": "ACCIDENT",
+      "sha256": "a365ce7a3dd61ebaf7fad88975603e934523450c893a3fa4281a863e4defaec7"
+    },
+    {
+      "name": "RC101_RAIN_IID003",
+      "kind": "RAIN",
+      "sha256": "6bbfbca41a88d61951998c9e001adf2e47e626d14d3d801216456179f8d244f0"
+    },
+    {
+      "name": "RC101_RAIN_IID004",
+      "kind": "RAIN",
+      "sha256": "8a0049b5f0fe0d89211a829667d2898549c6d421be360cb380467784f42ecec4"
+    },
+    {
+      "name": "RC101_BASE_TRAIN007",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_BASE_TRAIN008",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID005",
+      "kind": "RAIN",
+      "sha256": "10463991b10b2528ad5ee63db411f552cb73ef8386e1ee6c976079dcaaacee3c"
+    },
+    {
+      "name": "RC101_RAIN_IID006",
+      "kind": "RAIN",
+      "sha256": "ea89336e9343d2f848cdda77d558ba7b88fc9552c8c80ddfff795f790f5e7221"
+    },
+    {
+      "name": "RC101_BASE_TRAIN011",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID007",
+      "kind": "RAIN",
+      "sha256": "ff571bfc077384223c9c758bc20dc1017d27fc80efb1b364ca71aa7a283682ab"
+    },
+    {
+      "name": "RC101_BASE_TRAIN013",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID003",
+      "kind": "ACCIDENT",
+      "sha256": "16b97316c818e942eba9caf572641c8c037ac05e0ac0d0344309ccc1afe932f3"
+    },
+    {
+      "name": "RC101_BASE_TRAIN015",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_BASE_TRAIN016",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID008",
+      "kind": "RAIN",
+      "sha256": "421498f122beaf6a93de81bc0a4eccaef585237d2587e8e49c56dafbcb05a5ca"
+    },
+    {
+      "name": "RC101_BASE_TRAIN018",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID009",
+      "kind": "RAIN",
+      "sha256": "6547b2e3bc79017c1ad577dd1d9e14d13b43a50306d230cf302b287081b221dd"
+    },
+    {
+      "name": "RC101_RAIN_IID010",
+      "kind": "RAIN",
+      "sha256": "d41e5faf8c678902720cb8a17540c44c52baa3be2e28c81c87c036d65f8419e5"
+    },
+    {
+      "name": "RC101_ACC_IID004",
+      "kind": "ACCIDENT",
+      "sha256": "3320ff7726414483f458780f6c6330964368f0759d03925ac1b0567fb8c2a414"
+    },
+    {
+      "name": "RC101_BASE_TRAIN022",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID005",
+      "kind": "ACCIDENT",
+      "sha256": "5e1fac821a7331d57fa8b32789a2af37b0e318f37717e003b2a57a44a1539920"
+    },
+    {
+      "name": "RC101_BASE_TRAIN024",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID011",
+      "kind": "RAIN",
+      "sha256": "cd014357845b3f9a6c6cdce9b4f20b3db942d0a3c5faf800f03e3185093f77df"
+    },
+    {
+      "name": "RC101_BASE_TRAIN026",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID006",
+      "kind": "ACCIDENT",
+      "sha256": "831da80554ff81b6ad4dd1d7a660e314a47de11a9a9c259098445b39a6187cf4"
+    },
+    {
+      "name": "RC101_ACC_IID007",
+      "kind": "ACCIDENT",
+      "sha256": "e777bafdfd0b6d1e70e67d68d4374a1dc11b4eecb07535772850eb263c4a09f5"
+    },
+    {
+      "name": "RC101_ACC_IID008",
+      "kind": "ACCIDENT",
+      "sha256": "2cd7137c786ae95a59216ede7037d594ec51c5ed7cea65e3aee92687c4ea1842"
+    },
+    {
+      "name": "RC101_BASE_TRAIN030",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID012",
+      "kind": "RAIN",
+      "sha256": "5fe70d83179ad8cb33c2972380d3dde5026bbbd809a6911cf733b68de9a64a75"
+    },
+    {
+      "name": "RC101_RAIN_IID013",
+      "kind": "RAIN",
+      "sha256": "5eb3d6fd3b71bfaac8675ef1bcec63def005aa3ce29f23e56b31f739eb277394"
+    },
+    {
+      "name": "RC101_ACC_IID009",
+      "kind": "ACCIDENT",
+      "sha256": "8996764c1868391554973a5b0127b2b49e693a442927823444cb56b71c76bdbe"
+    },
+    {
+      "name": "RC101_ACC_IID010",
+      "kind": "ACCIDENT",
+      "sha256": "b8142cb6ed7b05cdf582dbef040aa56728d2055a9cffd6ddaec7872df139ab00"
+    },
+    {
+      "name": "RC101_ACC_IID011",
+      "kind": "ACCIDENT",
+      "sha256": "42638bc5bc2d29bd92c88fde0e7788f09401b2755d708b93e5a9d2536a33075b"
+    },
+    {
+      "name": "RC101_ACC_IID012",
+      "kind": "ACCIDENT",
+      "sha256": "8f244b8d75b72177c67361e24b2204f1643de7876a39f85777fb916528387ca0"
+    },
+    {
+      "name": "RC101_BASE_TRAIN037",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID014",
+      "kind": "RAIN",
+      "sha256": "fa82fbf0134ed642c366048c6fa4bb854a33af54e869640aa7a57d9a703510c3"
+    },
+    {
+      "name": "RC101_RAIN_IID015",
+      "kind": "RAIN",
+      "sha256": "db188e469048a5261f70958593174bb725e66f54eadca682618c6762175708c1"
+    },
+    {
+      "name": "RC101_ACC_IID013",
+      "kind": "ACCIDENT",
+      "sha256": "a2b6525837e52f77594f19a42d9190b0ca99f8f9a9c6afc6cac37fc8fb2922b0"
+    },
+    {
+      "name": "RC101_ACC_IID014",
+      "kind": "ACCIDENT",
+      "sha256": "54ab70ecbeee90e0d8dab2f63bd03acebd67441fdeb42720325d6f0e94e4730e"
+    },
+    {
+      "name": "RC101_BASE_TRAIN042",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID016",
+      "kind": "RAIN",
+      "sha256": "b567b0358a305272e0da7756a7c97c57d6d858320b6db087b3892e740b05dd7f"
+    },
+    {
+      "name": "RC101_RAIN_IID017",
+      "kind": "RAIN",
+      "sha256": "5115f8e8ddc159915b0b75a8f05bc7d21b519bc983b9b5f27133cda3327112db"
+    },
+    {
+      "name": "RC101_ACC_IID015",
+      "kind": "ACCIDENT",
+      "sha256": "8a4fbd75eb226d21be91fcbedaf75c6fb707e93969f0562c46cd3be6925c6c88"
+    },
+    {
+      "name": "RC101_RAIN_IID018",
+      "kind": "RAIN",
+      "sha256": "99e8435c1b97e253830bd1d77c008b198d0e1e84b784e0900b38d5470d763d79"
+    },
+    {
+      "name": "RC101_RAIN_IID019",
+      "kind": "RAIN",
+      "sha256": "09fe80d9fcd185ef3598c6a62c321cb5ec797f87664863035b0236cd69a4323f"
+    },
+    {
+      "name": "RC101_ACC_IID016",
+      "kind": "ACCIDENT",
+      "sha256": "48a67d3fa9b8fa656b470d22be505411998c0f275d4d8ae1dbd241075abd5e70"
+    },
+    {
+      "name": "RC101_ACC_IID017",
+      "kind": "ACCIDENT",
+      "sha256": "c2f66ba43fb1367afc7c7e2eed07696c20054c8c00355cb7b4bcf33fb1dc82a1"
+    },
+    {
+      "name": "RC101_BASE_TRAIN050",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_BASE_TRAIN051",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID018",
+      "kind": "ACCIDENT",
+      "sha256": "56bddaa3a649d016bd20e4dcb9827a95fb56cb8da53d8ec526fcb535f2841354"
+    },
+    {
+      "name": "RC101_RAIN_IID020",
+      "kind": "RAIN",
+      "sha256": "5df74260e4ea86fe8e20ab8d72564532bfbd4a058c951a55ce7d7abf9a51bd1c"
+    },
+    {
+      "name": "RC101_ACC_IID019",
+      "kind": "ACCIDENT",
+      "sha256": "24e45673095272845ef4819df03bfc69d55a1503e4ff1bfb64b3556172a4422a"
+    },
+    {
+      "name": "RC101_BASE_TRAIN055",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_BASE_TRAIN056",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID021",
+      "kind": "RAIN",
+      "sha256": "7599571c3cd755f3254d044b4ec7eb61f9a73cb9651941bfcb744c3fd4e1303b"
+    },
+    {
+      "name": "RC101_BASE_TRAIN058",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_BASE_TRAIN059",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID022",
+      "kind": "RAIN",
+      "sha256": "5e7adbd4811751f039468bc4714f451895c89c89fa87223accc2274b6a9c97a4"
+    },
+    {
+      "name": "RC101_BASE_TRAIN061",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID020",
+      "kind": "ACCIDENT",
+      "sha256": "52a20fe7ffbf5655f9856e044201deb96275c98cd38d44e1e058bfb5cf158451"
+    },
+    {
+      "name": "RC101_ACC_IID021",
+      "kind": "ACCIDENT",
+      "sha256": "e6d3d60f0e05d0755c435ec3fc2499dfd320bcb8b368457da1ec34c8397adabe"
+    },
+    {
+      "name": "RC101_RAIN_IID023",
+      "kind": "RAIN",
+      "sha256": "78c5f4a1ceec3e32a95cd75414651b1e6018f660590252586a50ecca46c1f6c3"
+    },
+    {
+      "name": "RC101_BASE_TRAIN065",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID022",
+      "kind": "ACCIDENT",
+      "sha256": "d958f8378c2286d4e2eb29265bf47d01fe6d81e76d3d8958d84b7dcc281995c6"
+    },
+    {
+      "name": "RC101_RAIN_IID024",
+      "kind": "RAIN",
+      "sha256": "9a4d36216868a27cc01b301f84c57dfbce3924bf85dec1567976903ca8af542d"
+    },
+    {
+      "name": "RC101_ACC_IID023",
+      "kind": "ACCIDENT",
+      "sha256": "b29a343bb0edd8cece1841c0187b0f30f05ca74aa4d5117cb4222246b7636798"
+    },
+    {
+      "name": "RC101_RAIN_IID025",
+      "kind": "RAIN",
+      "sha256": "0f55f51159a91b2bb2009addcbec4d08f4449f6c2477856565c1340c446a8617"
+    },
+    {
+      "name": "RC101_BASE_TRAIN070",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID026",
+      "kind": "RAIN",
+      "sha256": "38154b22b78eed5c01d13878cb6c6e5e10eae753f2f2a78ec32d09d5f6ad4bfb"
+    },
+    {
+      "name": "RC101_ACC_IID024",
+      "kind": "ACCIDENT",
+      "sha256": "23e225c9778ed37e3f0e53326f054379aebc46c5e072591b2bf3c76c9f08a655"
+    },
+    {
+      "name": "RC101_RAIN_IID027",
+      "kind": "RAIN",
+      "sha256": "10d3ed03c32dfa841385cad2a8035f00f3def8444c24a07aadba6a64f0a45a45"
+    },
+    {
+      "name": "RC101_RAIN_IID028",
+      "kind": "RAIN",
+      "sha256": "8f8316c1bd0d0030f998038e35203becb6c8b1a390b3655b32d2e7fff2427374"
+    },
+    {
+      "name": "RC101_RAIN_IID029",
+      "kind": "RAIN",
+      "sha256": "fe221a6edc9400ecaf90a7b9eca52d71f484f3713daf3270ffa07ca6bc26d4eb"
+    },
+    {
+      "name": "RC101_RAIN_IID030",
+      "kind": "RAIN",
+      "sha256": "47be860ef27122520cccdd2098b64dba1a7b1ffc038a36f422279ad44a3fe03c"
+    },
+    {
+      "name": "RC101_ACC_IID025",
+      "kind": "ACCIDENT",
+      "sha256": "fc45682bf6a9d18113b48827e02025d30c464cb441e93375fd62b589cfdbcd56"
+    },
+    {
+      "name": "RC101_ACC_IID026",
+      "kind": "ACCIDENT",
+      "sha256": "601f55acae1ea495d45a120b4b99258c38e6bc2d387fe1e1adb844fc915f0d53"
+    },
+    {
+      "name": "RC101_RAIN_IID031",
+      "kind": "RAIN",
+      "sha256": "1138a4864bf98eec306d0984e345c4a90a71b881050fcfafb6330f6b3a622db9"
+    },
+    {
+      "name": "RC101_RAIN_IID032",
+      "kind": "RAIN",
+      "sha256": "afa9dcc39226038e9797e37a5f526b9ab11a7ccb5a2b385d7fde7c6eb6a6005a"
+    }
+  ],
+  "test": [
+    {
+      "name": "RC101_RAIN_IID033",
+      "kind": "RAIN",
+      "sha256": "5ab25232ffaeb3f8d1cd5e834dbb5295f3c701b29851b455640f7270b82f1f65"
+    },
+    {
+      "name": "RC101_RAIN_IID034",
+      "kind": "RAIN",
+      "sha256": "0dddd0f5fbca75818a182f6f0a304be485a7994a4df685dc58d1ee0160ea2373"
+    },
+    {
+      "name": "RC101_RAIN_IID035",
+      "kind": "RAIN",
+      "sha256": "68ca0aef8a3a71ea1b63e65c7bc778222d306bf9b16de66ab0a6e46b2818cdce"
+    },
+    {
+      "name": "RC101_BASE_TEST004",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID027",
+      "kind": "ACCIDENT",
+      "sha256": "19e9090907fe8c1371d9e720aa9e2c2dbe40ca840471d1c6136b1ec3ac98d305"
+    },
+    {
+      "name": "RC101_ACC_IID028",
+      "kind": "ACCIDENT",
+      "sha256": "fcb850410e352c8dbe5f71e075acbae4bb7658b73331115933b9918c779cce0a"
+    },
+    {
+      "name": "RC101_ACC_IID029",
+      "kind": "ACCIDENT",
+      "sha256": "dd93a7777aacde8af4cf1dae91ce156f9d2071043204d9fd0c4084fd09805e25"
+    },
+    {
+      "name": "RC101_BASE_TEST008",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID036",
+      "kind": "RAIN",
+      "sha256": "c32ef170fa09d8b7580c200ceec42b5e6604b292595ba72678031788f546aae9"
+    },
+    {
+      "name": "RC101_RAIN_IID037",
+      "kind": "RAIN",
+      "sha256": "075e129cfd27470f89f6e446c3fbdef4f91e652dfebbb7f82a76cc66c2e68c85"
+    },
+    {
+      "name": "RC101_BASE_TEST011",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID038",
+      "kind": "RAIN",
+      "sha256": "6fa2cee6898bf105dd11f86b0f5c41c86e76d42945b5d815dfa2af75767671b5"
+    },
+    {
+      "name": "RC101_ACC_IID030",
+      "kind": "ACCIDENT",
+      "sha256": "a05b6a62975728d7e61aa524adfcb0c7a32f114768750b47979422d481a54167"
+    },
+    {
+      "name": "RC101_BASE_TEST014",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_BASE_TEST015",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID031",
+      "kind": "ACCIDENT",
+      "sha256": "2677dba7318357117b842c85d6dadf507ff3932dcb6965318b3391a24a6e93ee"
+    },
+    {
+      "name": "RC101_RAIN_IID039",
+      "kind": "RAIN",
+      "sha256": "d9e01e730143180c9244dc82046b7e42572c4300bef6cc3683b6db11b248debe"
+    },
+    {
+      "name": "RC101_ACC_IID032",
+      "kind": "ACCIDENT",
+      "sha256": "41363c4117723a8d473b4ff8a0047e2405ee6841f04a3b58ea58f5282e37f55e"
+    },
+    {
+      "name": "RC101_RAIN_IID040",
+      "kind": "RAIN",
+      "sha256": "d941cf03f01a36172282bc9b9a2ac56d4a1962db306d1c02fcc8244800f549ed"
+    },
+    {
+      "name": "RC101_ACC_IID033",
+      "kind": "ACCIDENT",
+      "sha256": "b813a1ef6121c2e2bf7bbdb97e8b82a736e005b804a5deeb31d55deaf090f9f0"
+    },
+    {
+      "name": "RC101_ACC_IID034",
+      "kind": "ACCIDENT",
+      "sha256": "efc5b236fac7f99274f9ca70fc0ec583a3b5e0c99bb6eb8e9ad50ba7be692dff"
+    },
+    {
+      "name": "RC101_ACC_IID035",
+      "kind": "ACCIDENT",
+      "sha256": "f74253b1cb66c559e53a1f5e18182fb1fb5682f63a20af7434871de7d3861dea"
+    },
+    {
+      "name": "RC101_ACC_IID036",
+      "kind": "ACCIDENT",
+      "sha256": "c5ee523b5f13590899239aae6adb53ac9662564938fb9b895221cd55528138d0"
+    },
+    {
+      "name": "RC101_RAIN_IID041",
+      "kind": "RAIN",
+      "sha256": "c68105f610b458252366343b87425db00d5fc5ea1999f43aeb7d7c227520140d"
+    },
+    {
+      "name": "RC101_BASE_TEST025",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_BASE_TEST026",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_BASE_TEST027",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_BASE_TEST028",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID042",
+      "kind": "RAIN",
+      "sha256": "9da6b286974919caa075a2763ea7b5b67792625139759e974e6bc634968d35d8"
+    },
+    {
+      "name": "RC101_ACC_IID037",
+      "kind": "ACCIDENT",
+      "sha256": "1368efcbe336e0ba6f604231677f8ac0921eb8967bdb60f7127f443e65f806ab"
+    },
+    {
+      "name": "RC101_ACC_IID038",
+      "kind": "ACCIDENT",
+      "sha256": "8f82ebd1af3d584d1ee3073bafa80ae7b14623fd28a3defbd12a685d42656e6b"
+    },
+    {
+      "name": "RC101_RAIN_IID043",
+      "kind": "RAIN",
+      "sha256": "889e507efef6567238dbe7214eeb98965b6446deea1e843e00ea95328f26e82c"
+    },
+    {
+      "name": "RC101_BASE_TEST033",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID039",
+      "kind": "ACCIDENT",
+      "sha256": "b9b0a358ec6cee50ee763ea8141ca74f13d3df564c01d3fcb751c0ab5c004939"
+    },
+    {
+      "name": "RC101_RAIN_IID044",
+      "kind": "RAIN",
+      "sha256": "ce33022c02cec5b6da611d47a7d88af263e9a5886a8a6b26486bd1f289000694"
+    },
+    {
+      "name": "RC101_ACC_IID040",
+      "kind": "ACCIDENT",
+      "sha256": "6c12906e5594f3ba620c43edc42ef8470706e9cf95ceb1fc5b9fc25723580a3d"
+    },
+    {
+      "name": "RC101_BASE_TEST037",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID041",
+      "kind": "ACCIDENT",
+      "sha256": "c4f3b7ce29632373210895622c04ad569306e069510f9465cfc3388d1b4e2f11"
+    },
+    {
+      "name": "RC101_ACC_IID042",
+      "kind": "ACCIDENT",
+      "sha256": "dfeb3af689947fa9f3121ba8a2db4f0d97f63511c9303c6c3a0eb661d08032a3"
+    },
+    {
+      "name": "RC101_BASE_TEST040",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID043",
+      "kind": "ACCIDENT",
+      "sha256": "6858c2c2b40afb0d0b6e36b8a9e0015d54b2f4ae4c551bf87cbdcf10a9f8bcba"
+    },
+    {
+      "name": "RC101_RAIN_IID045",
+      "kind": "RAIN",
+      "sha256": "d10ef1c25a79a26601adf6acd1144963ee3cf09ca6d52b3de84e535d19e55a6d"
+    },
+    {
+      "name": "RC101_ACC_IID044",
+      "kind": "ACCIDENT",
+      "sha256": "2f0ab6fa712994beec7026fbeec2d2161afc557ac30e679025a6c9020de1d130"
+    },
+    {
+      "name": "RC101_BASE_TEST044",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID045",
+      "kind": "ACCIDENT",
+      "sha256": "c5eb69c1f43b340b721c05ea54809ff3dacd07174a89d499438553a1e9bbc100"
+    },
+    {
+      "name": "RC101_ACC_IID046",
+      "kind": "ACCIDENT",
+      "sha256": "734ddedf9be3c390588aa9ea1bd90152aac4fc53c3a819dd020224819e4e1782"
+    },
+    {
+      "name": "RC101_RAIN_IID046",
+      "kind": "RAIN",
+      "sha256": "3a1098ad724c5959c28f6d644d23017c5cab20cc022f43dbeba10321b1244a35"
+    },
+    {
+      "name": "RC101_BASE_TEST048",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID047",
+      "kind": "ACCIDENT",
+      "sha256": "291f89c6644996313e2b37678986565cf3bee79c37b2cde466ed5c9998dd89e9"
+    },
+    {
+      "name": "RC101_RAIN_IID047",
+      "kind": "RAIN",
+      "sha256": "7d53ecbb6580f9cd752108a08fc4cba994fa724974daf48b6d5789f1894082cd"
+    },
+    {
+      "name": "RC101_RAIN_IID048",
+      "kind": "RAIN",
+      "sha256": "81ae2e522864d0b1e0b6e3e5b91d1f5933711f9dcdc6bb23c94b295dcae7f85d"
+    },
+    {
+      "name": "RC101_BASE_TEST052",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID049",
+      "kind": "RAIN",
+      "sha256": "88bfcf6dcaae7d718ac1f9a03c11f19a1f65318bb11df42f511fad8f5c72e0a3"
+    },
+    {
+      "name": "RC101_ACC_IID048",
+      "kind": "ACCIDENT",
+      "sha256": "122a212e83e6da644f5e5bce497ae93ae6c660b866f67943c2ddd816e6cc839a"
+    },
+    {
+      "name": "RC101_ACC_IID049",
+      "kind": "ACCIDENT",
+      "sha256": "6d796b1a13ab7f3a8049a9bfd381ad3d43142080b191f9dbf1b474989d8872ef"
+    },
+    {
+      "name": "RC101_BASE_TEST056",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID050",
+      "kind": "ACCIDENT",
+      "sha256": "f32035ddc1a0edc16afb88e761b3a670f5fee4e2aa89e07f9ad39d7bb7ac9883"
+    },
+    {
+      "name": "RC101_BASE_TEST058",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID051",
+      "kind": "ACCIDENT",
+      "sha256": "1669be4b586bb4e17fc2ad6fe786e5748ec3ff5c1ab81f1e2cc43463e85e8665"
+    },
+    {
+      "name": "RC101_BASE_TEST060",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID052",
+      "kind": "ACCIDENT",
+      "sha256": "3bd05e4221e66c17f541f4d1c709c1684cff658a6badc90afc3a3007bfc121ee"
+    },
+    {
+      "name": "RC101_ACC_IID053",
+      "kind": "ACCIDENT",
+      "sha256": "0781e3ea53abdd3722de910c7e795a1436adc17dad0037a0f9c51130fa078f5d"
+    },
+    {
+      "name": "RC101_ACC_IID054",
+      "kind": "ACCIDENT",
+      "sha256": "9fc2a821f5755728499ec5719f945e4ea2cf36ebcb4714fceddcd4d77834f214"
+    },
+    {
+      "name": "RC101_ACC_IID055",
+      "kind": "ACCIDENT",
+      "sha256": "8492871b708403811530e1f6a224c4f359c49858330fad790e15f3818bdf97f0"
+    },
+    {
+      "name": "RC101_ACC_IID056",
+      "kind": "ACCIDENT",
+      "sha256": "f8ddfed7f2a4b19b6964540fa0d09f961b932e1fd0b8ebb986fabc8b2bc83f2e"
+    },
+    {
+      "name": "RC101_RAIN_IID050",
+      "kind": "RAIN",
+      "sha256": "c776d080a3a65146a1cab188d6a649829901bfb8090fdfb61ff7cebe76a70459"
+    },
+    {
+      "name": "RC101_BASE_TEST067",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID057",
+      "kind": "ACCIDENT",
+      "sha256": "24e7805fd24ed53286abf5bcfe9a96df1764f0cbbdfa5eb22b12b5711ac431c9"
+    },
+    {
+      "name": "RC101_ACC_IID058",
+      "kind": "ACCIDENT",
+      "sha256": "a1168832e1b60d5d26ba0cfd884ce939fa21310d59adb8ad35fa1f0dee48b0d0"
+    },
+    {
+      "name": "RC101_RAIN_IID051",
+      "kind": "RAIN",
+      "sha256": "00776f652791cbd3acf1e7b920292899299cfe86778331a243e241fd85d089d4"
+    },
+    {
+      "name": "RC101_BASE_TEST071",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_RAIN_IID052",
+      "kind": "RAIN",
+      "sha256": "10cbe6cb2ae4633a9797be44eeac67f97ca7dc058c1e2abd3112a8e793e54e29"
+    },
+    {
+      "name": "RC101_RAIN_IID053",
+      "kind": "RAIN",
+      "sha256": "e2e09dd8e8319118cff4ef6604e326cfe7309335b14692101abb6b6188b59a6a"
+    },
+    {
+      "name": "RC101_BASE_TEST074",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID059",
+      "kind": "ACCIDENT",
+      "sha256": "87b7fc9889705c018e9309ea49f4c24c64edc059d0610aa87cc21c1d3c60fd48"
+    },
+    {
+      "name": "RC101_BASE_TEST076",
+      "kind": "BASE",
+      "sha256": "ef6893ffd9746ad96de8e4da6e64e2c4ba6e08a1c7eb9457276a9f1caf01ca12"
+    },
+    {
+      "name": "RC101_ACC_IID060",
+      "kind": "ACCIDENT",
+      "sha256": "e767a8cb94c9711654b2115fd14a71b86e32d9281c6ba80b08c3c54739221402"
+    },
+    {
+      "name": "RC101_RAIN_IID054",
+      "kind": "RAIN",
+      "sha256": "59c6d6b96310e4472bda77b92355b3dfbe60bdf7aceb6a53a90bb1c50558f216"
+    },
+    {
+      "name": "RC101_ACC_IID061",
+      "kind": "ACCIDENT",
+      "sha256": "f922ec7d9f90486959f14411b5c456b2659a6556ca2c449b70289138cf8a5bb5"
+    },
+    {
+      "name": "RC101_ACC_IID062",
+      "kind": "ACCIDENT",
+      "sha256": "5a6827afad203e14872c37c7fa397fbd4f0b37ffd3ec7c866432a718481f6e8d"
+    }
+  ],
+  "type_seeds": {
+    "train": 20261214,
+    "test": 20261215
+  },
+  "event_seed": 20261216,
+  "counts": {
+    "train": {
+      "ACCIDENT": 26,
+      "RAIN": 32,
+      "BASE": 22
+    },
+    "test": {
+      "RAIN": 22,
+      "BASE": 22,
+      "ACCIDENT": 36
+    }
+  }
+}
