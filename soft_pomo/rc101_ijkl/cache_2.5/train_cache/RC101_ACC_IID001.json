@@ -1,0 +1,1011 @@
+{
+  "initial": {
+    "confidence": [
+      {
+        "cluster": 1,
+        "customer": 78,
+        "score": 0.25
+      },
+      {
+        "cluster": 1,
+        "customer": 12,
+        "score": 0.65
+      },
+      {
+        "cluster": 1,
+        "customer": 53,
+        "score": 0.55
+      },
+      {
+        "cluster": 2,
+        "customer": 5,
+        "score": 0.85
+      },
+      {
+        "cluster": 2,
+        "customer": 3,
+        "score": 0.35
+      },
+      {
+        "cluster": 2,
+        "customer": 8,
+        "score": 0.4
+      },
+      {
+        "cluster": 2,
+        "customer": 1,
+        "score": 0.3
+      },
+      {
+        "cluster": 2,
+        "customer": 45,
+        "score": 0.6
+      },
+      {
+        "cluster": 2,
+        "customer": 46,
+        "score": 0.25
+      },
+      {
+        "cluster": 2,
+        "customer": 4,
+        "score": 0.2
+      },
+      {
+        "cluster": 2,
+        "customer": 7,
+        "score": 0.55
+      },
+      {
+        "cluster": 2,
+        "customer": 2,
+        "score": 0.95
+      },
+      {
+        "cluster": 3,
+        "customer": 86,
+        "score": 0.4
+      },
+      {
+        "cluster": 3,
+        "customer": 57,
+        "score": 0.5
+      },
+      {
+        "cluster": 3,
+        "customer": 52,
+        "score": 0.75
+      },
+      {
+        "cluster": 3,
+        "customer": 99,
+        "score": 0.6
+      },
+      {
+        "cluster": 3,
+        "customer": 82,
+        "score": 0.7
+      },
+      {
+        "cluster": 3,
+        "customer": 65,
+        "score": 1.0
+      },
+      {
+        "cluster": 3,
+        "customer": 66,
+        "score": 0.15
+      },
+      {
+        "cluster": 4,
+        "customer": 16,
+        "score": 0.5
+      },
+      {
+        "cluster": 4,
+        "customer": 17,
+        "score": 0.1
+      },
+      {
+        "cluster": 4,
+        "customer": 15,
+        "score": 0.7
+      },
+      {
+        "cluster": 4,
+        "customer": 47,
+        "score": 0.6
+      },
+      {
+        "cluster": 4,
+        "customer": 13,
+        "score": 0.1
+      },
+      {
+        "cluster": 4,
+        "customer": 14,
+        "score": 0.8
+      },
+      {
+        "cluster": 4,
+        "customer": 11,
+        "score": 0.75
+      },
+      {
+        "cluster": 4,
+        "customer": 9,
+        "score": 0.35
+      },
+      {
+        "cluster": 4,
+        "customer": 10,
+        "score": 0.2
+      },
+      {
+        "cluster": 5,
+        "customer": 42,
+        "score": 0.9
+      },
+      {
+        "cluster": 5,
+        "customer": 41,
+        "score": 0.35
+      },
+      {
+        "cluster": 5,
+        "customer": 61,
+        "score": 0.7
+      },
+      {
+        "cluster": 6,
+        "customer": 75,
+        "score": 0.5
+      },
+      {
+        "cluster": 6,
+        "customer": 97,
+        "score": 0.05
+      },
+      {
+        "cluster": 6,
+        "customer": 58,
+        "score": 0.2
+      },
+      {
+        "cluster": 6,
+        "customer": 59,
+        "score": 0.8
+      },
+      {
+        "cluster": 6,
+        "customer": 87,
+        "score": 0.25
+      },
+      {
+        "cluster": 6,
+        "customer": 74,
+        "score": 0.15
+      },
+      {
+        "cluster": 7,
+        "customer": 26,
+        "score": 0.2
+      },
+      {
+        "cluster": 7,
+        "customer": 27,
+        "score": 0.65
+      },
+      {
+        "cluster": 7,
+        "customer": 28,
+        "score": 0.8
+      },
+      {
+        "cluster": 7,
+        "customer": 29,
+        "score": 0.55
+      },
+      {
+        "cluster": 8,
+        "customer": 48,
+        "score": 0.1
+      },
+      {
+        "cluster": 8,
+        "customer": 49,
+        "score": 0.3
+      },
+      {
+        "cluster": 8,
+        "customer": 24,
+        "score": 0.1
+      },
+      {
+        "cluster": 8,
+        "customer": 22,
+        "score": 0.5
+      },
+      {
+        "cluster": 8,
+        "customer": 20,
+        "score": 0.2
+      },
+      {
+        "cluster": 8,
+        "customer": 64,
+        "score": 0.65
+      },
+      {
+        "cluster": 8,
+        "customer": 83,
+        "score": 0.8
+      },
+      {
+        "cluster": 9,
+        "customer": 79,
+        "score": 0.3
+      },
+      {
+        "cluster": 9,
+        "customer": 73,
+        "score": 0.4
+      },
+      {
+        "cluster": 9,
+        "customer": 6,
+        "score": 0.45
+      },
+      {
+        "cluster": 9,
+        "customer": 60,
+        "score": 0.1
+      },
+      {
+        "cluster": 10,
+        "customer": 72,
+        "score": 0.9
+      },
+      {
+        "cluster": 10,
+        "customer": 71,
+        "score": 0.45
+      },
+      {
+        "cluster": 10,
+        "customer": 93,
+        "score": 0.1
+      },
+      {
+        "cluster": 10,
+        "customer": 54,
+        "score": 0.15
+      },
+      {
+        "cluster": 10,
+        "customer": 96,
+        "score": 0.1
+      },
+      {
+        "cluster": 10,
+        "customer": 81,
+        "score": 0.25
+      },
+      {
+        "cluster": 11,
+        "customer": 70,
+        "score": 0.1
+      },
+      {
+        "cluster": 11,
+        "customer": 100,
+        "score": 0.05
+      },
+      {
+        "cluster": 11,
+        "customer": 88,
+        "score": 0.6
+      },
+      {
+        "cluster": 11,
+        "customer": 55,
+        "score": 0.3
+      },
+      {
+        "cluster": 11,
+        "customer": 98,
+        "score": 0.65
+      },
+      {
+        "cluster": 11,
+        "customer": 68,
+        "score": 0.2
+      },
+      {
+        "cluster": 11,
+        "customer": 69,
+        "score": 0.85
+      },
+      {
+        "cluster": 11,
+        "customer": 90,
+        "score": 0.5
+      },
+      {
+        "cluster": 12,
+        "customer": 62,
+        "score": 0.8
+      },
+      {
+        "cluster": 12,
+        "customer": 67,
+        "score": 0.55
+      },
+      {
+        "cluster": 12,
+        "customer": 84,
+        "score": 0.35
+      },
+      {
+        "cluster": 12,
+        "customer": 94,
+        "score": 0.3
+      },
+      {
+        "cluster": 12,
+        "customer": 95,
+        "score": 0.85
+      },
+      {
+        "cluster": 12,
+        "customer": 56,
+        "score": 0.1
+      },
+      {
+        "cluster": 12,
+        "customer": 92,
+        "score": 0.95
+      },
+      {
+        "cluster": 12,
+        "customer": 91,
+        "score": 0.05
+      },
+      {
+        "cluster": 12,
+        "customer": 80,
+        "score": 0.05
+      },
+      {
+        "cluster": 13,
+        "customer": 30,
+        "score": 0.4
+      },
+      {
+        "cluster": 13,
+        "customer": 32,
+        "score": 0.1
+      },
+      {
+        "cluster": 13,
+        "customer": 33,
+        "score": 0.85
+      },
+      {
+        "cluster": 13,
+        "customer": 31,
+        "score": 0.75
+      },
+      {
+        "cluster": 13,
+        "customer": 34,
+        "score": 0.25
+      },
+      {
+        "cluster": 13,
+        "customer": 50,
+        "score": 0.2
+      },
+      {
+        "cluster": 14,
+        "customer": 35,
+        "score": 0.2
+      },
+      {
+        "cluster": 14,
+        "customer": 36,
+        "score": 0.8
+      },
+      {
+        "cluster": 14,
+        "customer": 40,
+        "score": 0.45
+      },
+      {
+        "cluster": 14,
+        "customer": 37,
+        "score": 0.15
+      },
+      {
+        "cluster": 14,
+        "customer": 43,
+        "score": 0.15
+      },
+      {
+        "cluster": 14,
+        "customer": 38,
+        "score": 0.55
+      },
+      {
+        "cluster": 14,
+        "customer": 39,
+        "score": 0.95
+      },
+      {
+        "cluster": 14,
+        "customer": 44,
+        "score": 0.75
+      },
+      {
+        "cluster": 15,
+        "customer": 89,
+        "score": 0.1
+      },
+      {
+        "cluster": 15,
+        "customer": 76,
+        "score": 0.35
+      },
+      {
+        "cluster": 15,
+        "customer": 63,
+        "score": 0.85
+      },
+      {
+        "cluster": 15,
+        "customer": 85,
+        "score": 0.6
+      },
+      {
+        "cluster": 15,
+        "customer": 51,
+        "score": 0.45
+      },
+      {
+        "cluster": 16,
+        "customer": 77,
+        "score": 0.1
+      },
+      {
+        "cluster": 16,
+        "customer": 25,
+        "score": 0.1
+      },
+      {
+        "cluster": 16,
+        "customer": 23,
+        "score": 0.8
+      },
+      {
+        "cluster": 16,
+        "customer": 18,
+        "score": 0.4
+      },
+      {
+        "cluster": 16,
+        "customer": 21,
+        "score": 0.75
+      },
+      {
+        "cluster": 16,
+        "customer": 19,
+        "score": 0.7
+      }
+    ]
+  },
+  "post_disclosure": {
+    "confidence": [
+      {
+        "cluster": 1,
+        "customer": 78,
+        "score": 0.15
+      },
+      {
+        "cluster": 1,
+        "customer": 12,
+        "score": 0.02
+      },
+      {
+        "cluster": 1,
+        "customer": 53,
+        "score": 0.06
+      },
+      {
+        "cluster": 2,
+        "customer": 5,
+        "score": 0.01
+      },
+      {
+        "cluster": 2,
+        "customer": 3,
+        "score": 0.18
+      },
+      {
+        "cluster": 2,
+        "customer": 8,
+        "score": 0.12
+      },
+      {
+        "cluster": 2,
+        "customer": 1,
+        "score": 0.56
+      },
+      {
+        "cluster": 2,
+        "customer": 45,
+        "score": 0.01
+      },
+      {
+        "cluster": 2,
+        "customer": 46,
+        "score": 0.47
+      },
+      {
+        "cluster": 2,
+        "customer": 4,
+        "score": 0.9
+      },
+      {
+        "cluster": 2,
+        "customer": 7,
+        "score": 0.08
+      },
+      {
+        "cluster": 2,
+        "customer": 2,
+        "score": 0.02
+      },
+      {
+        "cluster": 3,
+        "customer": 86,
+        "score": 0.84
+      },
+      {
+        "cluster": 3,
+        "customer": 57,
+        "score": 0.13
+      },
+      {
+        "cluster": 3,
+        "customer": 52,
+        "score": 0.02
+      },
+      {
+        "cluster": 3,
+        "customer": 99,
+        "score": 0.37
+      },
+      {
+        "cluster": 3,
+        "customer": 82,
+        "score": 0.03
+      },
+      {
+        "cluster": 3,
+        "customer": 65,
+        "score": 0.01
+      },
+      {
+        "cluster": 3,
+        "customer": 66,
+        "score": 0.64
+      },
+      {
+        "cluster": 4,
+        "customer": 16,
+        "score": 0.02
+      },
+      {
+        "cluster": 4,
+        "customer": 17,
+        "score": 0.5
+      },
+      {
+        "cluster": 4,
+        "customer": 15,
+        "score": 0.01
+      },
+      {
+        "cluster": 4,
+        "customer": 47,
+        "score": 0.01
+      },
+      {
+        "cluster": 4,
+        "customer": 13,
+        "score": 0.77
+      },
+      {
+        "cluster": 4,
+        "customer": 14,
+        "score": 0.01
+      },
+      {
+        "cluster": 4,
+        "customer": 11,
+        "score": 0.01
+      },
+      {
+        "cluster": 4,
+        "customer": 9,
+        "score": 0.08
+      },
+      {
+        "cluster": 4,
+        "customer": 10,
+        "score": 0.63
+      },
+      {
+        "cluster": 5,
+        "customer": 42,
+        "score": 0.01
+      },
+      {
+        "cluster": 5,
+        "customer": 41,
+        "score": 0.18
+      },
+      {
+        "cluster": 5,
+        "customer": 61,
+        "score": 0.57
+      },
+      {
+        "cluster": 6,
+        "customer": 75,
+        "score": 0.01
+      },
+      {
+        "cluster": 6,
+        "customer": 97,
+        "score": 0.76
+      },
+      {
+        "cluster": 6,
+        "customer": 58,
+        "score": 0.42
+      },
+      {
+        "cluster": 6,
+        "customer": 59,
+        "score": 0.01
+      },
+      {
+        "cluster": 6,
+        "customer": 87,
+        "score": 0.22
+      },
+      {
+        "cluster": 6,
+        "customer": 74,
+        "score": 0.52
+      },
+      {
+        "cluster": 7,
+        "customer": 26,
+        "score": 0.43
+      },
+      {
+        "cluster": 7,
+        "customer": 27,
+        "score": 0.01
+      },
+      {
+        "cluster": 7,
+        "customer": 28,
+        "score": 0.01
+      },
+      {
+        "cluster": 7,
+        "customer": 29,
+        "score": 0.03
+      },
+      {
+        "cluster": 8,
+        "customer": 48,
+        "score": 0.69
+      },
+      {
+        "cluster": 8,
+        "customer": 49,
+        "score": 0.16
+      },
+      {
+        "cluster": 8,
+        "customer": 24,
+        "score": 0.71
+      },
+      {
+        "cluster": 8,
+        "customer": 22,
+        "score": 0.04
+      },
+      {
+        "cluster": 8,
+        "customer": 20,
+        "score": 0.74
+      },
+      {
+        "cluster": 8,
+        "customer": 64,
+        "score": 0.05
+      },
+      {
+        "cluster": 8,
+        "customer": 83,
+        "score": 0.32
+      },
+      {
+        "cluster": 9,
+        "customer": 79,
+        "score": 0.83
+      },
+      {
+        "cluster": 9,
+        "customer": 73,
+        "score": 0.04
+      },
+      {
+        "cluster": 9,
+        "customer": 6,
+        "score": 0.04
+      },
+      {
+        "cluster": 9,
+        "customer": 60,
+        "score": 0.66
+      },
+      {
+        "cluster": 10,
+        "customer": 72,
+        "score": 0.01
+      },
+      {
+        "cluster": 10,
+        "customer": 71,
+        "score": 0.16
+      },
+      {
+        "cluster": 10,
+        "customer": 93,
+        "score": 0.7
+      },
+      {
+        "cluster": 10,
+        "customer": 54,
+        "score": 0.58
+      },
+      {
+        "cluster": 10,
+        "customer": 96,
+        "score": 0.12
+      },
+      {
+        "cluster": 10,
+        "customer": 81,
+        "score": 0.24
+      },
+      {
+        "cluster": 11,
+        "customer": 70,
+        "score": 0.91
+      },
+      {
+        "cluster": 11,
+        "customer": 100,
+        "score": 0.89
+      },
+      {
+        "cluster": 11,
+        "customer": 88,
+        "score": 0.73
+      },
+      {
+        "cluster": 11,
+        "customer": 55,
+        "score": 0.74
+      },
+      {
+        "cluster": 11,
+        "customer": 98,
+        "score": 0.69
+      },
+      {
+        "cluster": 11,
+        "customer": 68,
+        "score": 0.79
+      },
+      {
+        "cluster": 11,
+        "customer": 69,
+        "score": 0.02
+      },
+      {
+        "cluster": 11,
+        "customer": 90,
+        "score": 0.21
+      },
+      {
+        "cluster": 12,
+        "customer": 62,
+        "score": 0.01
+      },
+      {
+        "cluster": 12,
+        "customer": 67,
+        "score": 0.31
+      },
+      {
+        "cluster": 12,
+        "customer": 84,
+        "score": 0.11
+      },
+      {
+        "cluster": 12,
+        "customer": 94,
+        "score": 0.4
+      },
+      {
+        "cluster": 12,
+        "customer": 95,
+        "score": 0.23
+      },
+      {
+        "cluster": 12,
+        "customer": 56,
+        "score": 0.46
+      },
+      {
+        "cluster": 12,
+        "customer": 92,
+        "score": 0.87
+      },
+      {
+        "cluster": 12,
+        "customer": 91,
+        "score": 0.59
+      },
+      {
+        "cluster": 12,
+        "customer": 80,
+        "score": 0.54
+      },
+      {
+        "cluster": 13,
+        "customer": 30,
+        "score": 0.2
+      },
+      {
+        "cluster": 13,
+        "customer": 32,
+        "score": 0.82
+      },
+      {
+        "cluster": 13,
+        "customer": 33,
+        "score": 0.01
+      },
+      {
+        "cluster": 13,
+        "customer": 31,
+        "score": 0.01
+      },
+      {
+        "cluster": 13,
+        "customer": 34,
+        "score": 0.55
+      },
+      {
+        "cluster": 13,
+        "customer": 50,
+        "score": 0.49
+      },
+      {
+        "cluster": 14,
+        "customer": 35,
+        "score": 0.86
+      },
+      {
+        "cluster": 14,
+        "customer": 36,
+        "score": 0.01
+      },
+      {
+        "cluster": 14,
+        "customer": 40,
+        "score": 0.14
+      },
+      {
+        "cluster": 14,
+        "customer": 37,
+        "score": 0.68
+      },
+      {
+        "cluster": 14,
+        "customer": 43,
+        "score": 0.72
+      },
+      {
+        "cluster": 14,
+        "customer": 38,
+        "score": 0.08
+      },
+      {
+        "cluster": 14,
+        "customer": 39,
+        "score": 0.01
+      },
+      {
+        "cluster": 14,
+        "customer": 44,
+        "score": 0.03
+      },
+      {
+        "cluster": 15,
+        "customer": 89,
+        "score": 0.67
+      },
+      {
+        "cluster": 15,
+        "customer": 76,
+        "score": 0.88
+      },
+      {
+        "cluster": 15,
+        "customer": 63,
+        "score": 0.01
+      },
+      {
+        "cluster": 15,
+        "customer": 85,
+        "score": 0.29
+      },
+      {
+        "cluster": 15,
+        "customer": 51,
+        "score": 0.33
+      },
+      {
+        "cluster": 16,
+        "customer": 77,
+        "score": 0.6
+      },
+      {
+        "cluster": 16,
+        "customer": 25,
+        "score": 0.65
+      },
+      {
+        "cluster": 16,
+        "customer": 23,
+        "score": 0.01
+      },
+      {
+        "cluster": 16,
+        "customer": 18,
+        "score": 0.06
+      },
+      {
+        "cluster": 16,
+        "customer": 21,
+        "score": 0.01
+      },
+      {
+        "cluster": 16,
+        "customer": 19,
+        "score": 0.03
+      }
+    ]
+  },
+  "revealed_at_min": 135.9338
+}
