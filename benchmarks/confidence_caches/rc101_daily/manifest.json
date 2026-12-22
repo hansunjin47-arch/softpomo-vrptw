@@ -1,0 +1,20 @@
+{
+  "cache_5.zip": {
+    "weight": 5,
+    "scope": "daily-v1",
+    "train_cases": 80,
+    "requests": 59,
+    "archive_sha256": "cd40387c078271e80aab15ea929635f7dbb742239b3920590f7320f37b8719e0",
+    "confidence_cache": "f21cc494f0fb24d2f54702b4fa385e40be5618b80df64447efac57f352b184b8",
+    "files": 259
+  },
+  "cache_2.5.zip": {
+    "weight": 2.5,
+    "scope": "daily-v1",
+    "train_cases": 80,
+    "requests": 59,
+    "archive_sha256": "5c6a34188037b1dc8a287b84d78e1af2e953d9cbfc893b4e903275aa55e263ba",
+    "confidence_cache": "c30911c93f79c4453d20c45284c54cec25b10e7ac54999327cf026ecc0c79eb0",
+    "files": 259
+  }
+}
