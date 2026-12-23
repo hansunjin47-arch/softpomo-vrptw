@@ -17,3 +17,11 @@ Raw requires fresh daily-scope responses. Only use the paid flags with authoriza
     python -u soft_pomo/rc101_daily/run.py raw --test-only --allow-paid
 
 The first Raw command runs cache-only Test after training. Review runs/raw/test80/evaluation_status.json for missing requests. Complete results go to runs/<model>/test80/results.json. Reference metrics are in travel/lkh3.json.
+
+## Distance-only Raw prompts
+
+Run `python soft_pomo/rc101_daily/run_distance.py check` first. This offline check prepares the same fixed daily draws if missing. The new runner keeps the original event reports, objective, and observed fleet state. The LLM receives customer coordinates and the Euclidean distance rule without the distribution or daily multiplier description. The original run.py remains unchanged.
+
+Labels Raw25, Raw5, and Raw10 use lateness weights 2.5, 5, and 10 with initial KL 0.1. Raw5_noKL uses weight 5 with KL 0. All outputs and caches are isolated under distance_only/. The two weight-5 runs share identical training prompts.
+
+After approval, run `python soft_pomo/rc101_daily/run_distance.py Raw5 --allow-train-paid` for training and cached evaluation. Use `python soft_pomo/rc101_daily/run_distance.py Raw5 --test-only --allow-paid` only if new test calls are authorized. Keep credentials outside the repository.
