@@ -148,5 +148,31 @@
     "travel_seed_master": 2026121601,
     "scope": "daily-v1",
     "sampling": "full shuffled train split per epoch"
+  },
+  "b_l10_kl0": {
+    "kl_coef": 0.0,
+    "late": 10.0,
+    "kl_anneal_epochs": 1000,
+    "epochs": 250,
+    "batch": 16,
+    "confidence_cache": "205520a5aff208126d28dddedf1842c30d5d004c2edde5f025141cc06ed0df02",
+    "rollouts": 100,
+    "cases": 80,
+    "amp": true,
+    "match_train20_budget": true,
+    "require_public_event": true,
+    "seed": 46,
+    "objective": [
+      100,
+      1,
+      10.0
+    ],
+    "beta": 5.0,
+    "method": "POMO shared baseline (concurrent env) + annealed KL(pi || softmax(guidance bias))",
+    "travel_time_cv": 0.2,
+    "travel_time_mean": 1.0,
+    "travel_seed_master": 2026121601,
+    "scope": "daily-v1",
+    "sampling": "full shuffled train split per epoch"
   }
 }
