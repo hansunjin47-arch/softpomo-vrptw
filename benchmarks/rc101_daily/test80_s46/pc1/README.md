@@ -1,0 +1,21 @@
+# RC101 daily-v1 · Test80 · seed 46
+
+PC1 and PC2 results on the same 80 days. Values are means ± 95% t confidence interval half-widths across scenarios. The intervals do not measure variation across training seeds. LKH-3 uses one fixed plan rescored for each penalty.
+
+B applies NEW guidance only when an event is public. Raw always applies NEW guidance. Both retain routing guidance. KL is the initial coefficient.
+
+[PC2 source](../README.md) · [Paired scenario data](cases.csv)
+
+| Late | Model | KL | Source | Cost ↓ | Vehicles ↓ | Travel (min) ↓ | Tardiness (min) ↓ | Unserved |
+|---:|---|---:|---|---:|---:|---:|---:|---:|
+| 2.5 | LKH-3 |  | Baseline | 2.1806 ± 0.0608 | 19.0000 ± 0.0000 | 1738.7125 ± 77.4906 | 24.6853 ± 13.6037 | 0.0000 ± 0.0000 |
+| 2.5 | Pure POMO | 0.0 | PC2 | 2.1343 ± 0.0979 | 16.0000 ± 0.0000 | 1717.1486 ± 78.2412 | 121.8867 ± 38.3616 | 0.0000 ± 0.0000 |
+| 2.5 | Raw | 0.1 | PC2 | 2.1035 ± 0.0859 | 16.4625 ± 0.1970 | 1745.7806 ± 82.3195 | 70.9749 ± 30.3693 | 0.0000 ± 0.0000 |
+| 5 | B | 0.1 | [PC1](B5/test80/results.json) | 2.1592 ± 0.1306 | 16.0250 ± 0.0790 | 1751.0700 ± 84.0467 | 62.0861 ± 33.0657 | 0.0000 ± 0.0000 |
+| 5 | B | 0 | [PC1](B5_noKL/test80/results.json) | 2.1972 ± 0.1092 | 17.0000 ± 0.0000 | 1810.5919 ± 81.6294 | 43.5842 ± 23.9123 | 0.0000 ± 0.0000 |
+| 5 | LKH-3 |  | Baseline | 2.2170 ± 0.0782 | 19.0000 ± 0.0000 | 1738.7125 ± 77.4906 | 24.6853 ± 13.6037 | 0.0000 ± 0.0000 |
+| 5.0 | Pure POMO | 0.0 | PC2 | 2.2612 ± 0.1108 | 18.0000 ± 0.0000 | 1797.8436 ± 83.3912 | 47.8645 ± 23.5733 | 0.0000 ± 0.0000 |
+| 5.0 | Raw | 0.1 | PC2 | 2.1394 ± 0.1312 | 15.7500 ± 0.1032 | 1741.9538 ± 84.6122 | 62.6987 ± 32.8050 | 0.0000 ± 0.0000 |
+| 10 | LKH-3 |  | Baseline | 2.2897 ± 0.1156 | 19.0000 ± 0.0000 | 1738.7125 ± 77.4906 | 24.6853 ± 13.6037 | 0.0000 ± 0.0000 |
+| 10.0 | Pure POMO | 0.0 | PC2 | 2.3679 ± 0.1143 | 19.0000 ± 0.0000 | 1869.8934 ± 83.8932 | 24.8390 ± 13.1677 | 0.0000 ± 0.0000 |
+| 10.0 | Raw | 0.1 | PC2 | 2.2780 ± 0.1565 | 17.4750 ± 0.1971 | 1766.2820 ± 82.4071 | 35.1922 ± 21.1021 | 0.0000 ± 0.0000 |
