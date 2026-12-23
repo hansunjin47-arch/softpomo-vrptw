@@ -126,7 +126,13 @@ def main():
     p.add_argument('--train-dataset', dest='train_dataset', help='Train on the full supplied split each epoch')
     p.add_argument('--match-train20-budget', action='store_true',
                    help='Use the Train20 schedule every 20 case updates')
+    p.add_argument('--draws-per-scenario', type=int, default=0)
     args = p.parse_args()
+    if not 0 <= args.draws_per_scenario <= args.epochs:
+        p.error('Invalid draw pool size')
+    if args.draws_per_scenario:
+        from stochastic_arc_times import training_draw
+
     if not 0 <= args.cross_group_alpha <= 1 or (args.pure and args.cross_group_alpha):
         p.error('Cross-group alpha must be in [0,1] and zero for Pure')
     if args.match_train20_budget and not (args.train_dataset and args.epochs * args.cases == 20000 and args.kl_anneal_epochs == 1000):
@@ -166,6 +172,9 @@ def main():
     protocol['travel_time_mean']=1.
     protocol['travel_seed_master']=2026121601
     protocol['scope']='daily-v1'
+    if protocol.pop('draws_per_scenario'):
+        protocol['draws_per_scenario'] = args.draws_per_scenario
+        protocol['training_draw'] = 'train-epoch-v1'
     if not args.match_train20_budget:
         protocol.pop('match_train20_budget')
     if not args.cross_group_alpha:
@@ -220,7 +229,9 @@ def main():
             for group in opt.param_groups:
                 group['lr'] = 1e-4 * (1 - max(0, schedule_epoch - 500) * .9 / 500)
             net.new_customer_epsilon = .05 - .04 * min(1, (schedule_epoch - 1) / 999)
-            env = Env(items[name][0], args.batch*args.rollouts, params, device='cuda')
+            draw = training_draw(name, epoch, args.draws_per_scenario) if args.draws_per_scenario else None
+            opts = dict(travel_realization=draw) if draw is not None else {}
+            env = Env(items[name][0], args.batch*args.rollouts, params, device='cuda', **opts)
             trace=None
             if name in args.trace_scenario:
                 from .tracking import DecisionTrace
@@ -239,6 +250,8 @@ def main():
             scaler.step(opt); scaler.update()
             row.update(kl_coef=lam, pg_loss=float(pg.detach()), grad_norm=None if skipped else float(norm),
                        step_skipped=skipped)
+            if draw is not None:
+                row.update(stochastic_seed=draw.seed, daily_factor=float(draw.factors[0,1]))
             rows.append(row)
         state['epoch'] = epoch
         write(args.out/f'epochs/{epoch:04}.json', dict(epoch=epoch, cases=dict(zip(names, rows)),

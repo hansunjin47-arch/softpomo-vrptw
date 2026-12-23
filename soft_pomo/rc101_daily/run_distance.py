@@ -20,8 +20,8 @@ from experiments.concurrent_fleet_guided.prompts import observed_state
 from experiments.ontology_rag.prompts import request
 from online_test import OpenRouterClient, evaluate_instance
 
-OUTPUT = ROOT / 'distance_only'
-SPECS = {"Raw5": (5, .1), "Raw5_noKL": (5, 0.), "Raw25": (2.5, .1), "Raw10": (10, .1)}
+SHARED = OUTPUT = ROOT / 'distance_only'
+SPECS = {"Pure5": (5, 0.), "Pure25": (2.5, 0.), "Pure10": (10, 0.), "Raw5": (5, .1), "Raw5_noKL": (5, 0.), "Raw25": (2.5, .1), "Raw10": (10, .1)}
 TRACE = ['RC101_BASE_TRAIN007','RC101_RAIN_IID001','RC101_ACC_IID001']
 DATA = ROOT / 'dataset'
 tr.data_module.SOURCE = DATA
@@ -110,8 +110,8 @@ def requests(late=5):
 
 
 def cache(late, paid):
-    client=OpenRouterClient(OUTPUT/'calls',allow_paid=paid)
-    folder=OUTPUT/f'cache_{late}'
+    client=OpenRouterClient(SHARED/'calls',allow_paid=paid)
+    folder=SHARED/f'cache_{late}'
     scores={}
     for name,req in requests(late):
         ids=json.loads(req['messages'][1]['content'])['selectable_customers']
@@ -127,7 +127,7 @@ def cache(late, paid):
     tr.setup(5,portable=True,confidence_cache=folder,dataset=DATA)
 
 
-def train(label):
+def train(label, draws=0):
     late,kl = SPECS[label]
     folder = OUTPUT/'runs'/label
     args = ['--late',str(late),
@@ -135,7 +135,9 @@ def train(label):
             '--match-train20-budget','--kl-anneal-epochs','1000','--kl-coef',str(kl),
             '--train-dataset',str(DATA),
             '--out',str(folder),'--snapshot-every','25','--trace-rows','0']
-    args += ['--pure','--trace-groups',str(ROOT/'groups.json')] if label=='pure' else ['--confidence-cache',str(OUTPUT/f'cache_{late}')]
+    args += ['--pure','--trace-groups',str(ROOT/'groups.json')] if label.startswith('Pure') else ['--confidence-cache',str(SHARED/f'cache_{late}')]
+    if draws:
+        args.extend(['--draws-per-scenario', str(draws)])
     for name in TRACE:
         args.extend(['--trace-scenario',name])
     env = dict(os.environ,OMP_NUM_THREADS='4')
@@ -149,11 +151,13 @@ class Missing(Exception):
     pass
 
 
-def test(label,paid):
+def test(label,paid,draws=0):
     late,kl = SPECS[label]
     folder = OUTPUT/'runs'/label
     state = torch.load(folder/'checkpoint.pt',map_location='cpu',weights_only=False)
     p = state['protocol']
+    if p.get('draws_per_scenario',0) != draws:
+        raise ValueError('Wrong training draw pool')
     if (p['scope'],p['objective'],p['kl_coef'],state['state']['epoch']) != (
             'daily-v1',[100,1,late],kl,250):
         raise ValueError('Checkpoint mismatch')
@@ -162,13 +166,13 @@ def test(label,paid):
     model = tr.FleetContextKimPolicy(**cfg['model']).cuda().eval()
     model.cross_group_alpha = 0.
     model.load_state_dict(state['model'])
-    groups = tr.read(OUTPUT/f'cache_{late}'/'groups.json')
-    client = OpenRouterClient(OUTPUT/'calls',allow_paid=paid)
+    groups = tr.read(SHARED/f'cache_{late}'/'groups.json')
+    client = OpenRouterClient(SHARED/'calls',allow_paid=paid)
     def lookup(req):
         key = digest(req)
         if key in initial:
             return initial[key]
-        path = OUTPUT/'calls'/key
+        path = SHARED/'calls'/key
         if not (path/'response.json').exists() and (not paid or (path/'attempted').exists()):
             raise Missing(key)
         return client(req)
@@ -199,7 +203,12 @@ if __name__=='__main__':
     parser.add_argument('--test-only',action='store_true')
     parser.add_argument('--allow-paid',action='store_true',help='Allow new OpenRouter requests for Test only')
     parser.add_argument('--allow-train-paid',action='store_true',help='Allow up to 59 paid training requests')
+    parser.add_argument('--draws-per-scenario',type=int,choices=(0,5,10,25,50,125,250),default=0,
+                        help='0 retains original fixed days. Positive K cycles through K draws per training case.')
     args = parser.parse_args()
+    if args.draws_per_scenario:
+        OUTPUT = OUTPUT / f'train_pool_{args.draws_per_scenario}'
+
     if not (ROOT/'travel/manifest.json').exists():
         from prepare import prepare
         prepare()
@@ -209,6 +218,8 @@ if __name__=='__main__':
             raise SystemExit('CUDA required')
         label = args.label
         if not args.test_only and not (OUTPUT/'runs'/label/'complete.json').exists():
-            cache(SPECS[label][0], args.allow_train_paid)
-            train(label)
-        test(label,args.allow_paid)
+            if not label.startswith('Pure'):
+                cache(SPECS[label][0], args.allow_train_paid)
+            train(label, args.draws_per_scenario)
+        if not label.startswith('Pure'):
+            test(label,args.allow_paid,args.draws_per_scenario)

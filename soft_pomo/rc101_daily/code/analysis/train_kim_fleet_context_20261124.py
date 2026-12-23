@@ -33,9 +33,9 @@ def setup(late, *, portable=False, confidence_cache=None, dataset=None):
         parse_response(c['initial'],groups)
         if c.get('post_disclosure') is not None:parse_response(c['post_disclosure'],groups)
     class CachedEnv(GuidedEnv):
-        def __init__(self,inst,count,params,device='cuda'):
+        def __init__(self,inst,count,params,device='cuda',*,travel_realization=None):
             c=caches[inst['name']]
-            super().__init__(inst,count,params,device,groups=groups,scores=parse_response(c['initial'],groups),beta=5.)
+            super().__init__(inst,count,params,device,travel_realization=travel_realization,groups=groups,scores=parse_response(c['initial'],groups),beta=5.)
             if c.get('post_disclosure') is not None:
                 t=c['revealed_at_min']
                 self.update_event_confidence(parse_response(c['post_disclosure'],groups),revealed_at_min=t,effective_time_min=t)

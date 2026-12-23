@@ -25,3 +25,19 @@ Run `python soft_pomo/rc101_daily/run_distance.py check` first. This offline che
 Labels Raw25, Raw5, and Raw10 use lateness weights 2.5, 5, and 10 with initial KL 0.1. Raw5_noKL uses weight 5 with KL 0. All outputs and caches are isolated under distance_only/. The two weight-5 runs share identical training prompts.
 
 After approval, run `python soft_pomo/rc101_daily/run_distance.py Raw5 --allow-train-paid` for training and cached evaluation. Use `python soft_pomo/rc101_daily/run_distance.py Raw5 --test-only --allow-paid` only if new test calls are authorized. Keep credentials outside the repository.
+
+## Paired training with repeated daily draws
+
+From the repository root, run the offline preflight once before parallel jobs.
+
+    python soft_pomo/rc101_daily/run_distance.py check
+    python soft_pomo/rc101_daily/verify_epoch.py
+
+Then run the following in separate terminals. The second command needs an approved distance-only training cache or separate authorization for paid calls.
+
+    python -u soft_pomo/rc101_daily/run_distance.py Pure5 --draws-per-scenario 10
+    python -u soft_pomo/rc101_daily/run_distance.py Raw5 --draws-per-scenario 10
+
+For the first authorized cache creation append --allow-train-paid to Raw5. Test uses cached responses by default. Append --test-only --allow-paid with the same label and draw count only when new test calls are authorized. Pure evaluates automatically.
+
+Omit --draws-per-scenario to use the original fixed Train80. With K positive, each day cycles through K independent draws in order, one per epoch. K=10 uses 800 draws 25 times each. K=250 uses 20,000 draws once each. All copies and vehicles on one day share one factor. The K smaller pools use the first K draws from the same sequence. Fixed Test80 and final train_greedy use the original matrices. Pool runs are under distance_only/train_pool_K/runs. Raw training responses are shared across pool sizes at the same objective. PC-independent preflight uses temporary dummy scores only for adapter checks.

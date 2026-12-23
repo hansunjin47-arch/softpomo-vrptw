@@ -34,3 +34,13 @@ class ArcRealization:
 def scenario_seed(master, split, name):
     key = f'daily-travel-v1/{master}/{split}/{name}'.encode()
     return int.from_bytes(hashlib.sha256(key).digest()[:8], 'big') >> 1
+
+
+def training_draw(name, epoch, draws, master=2026121601):
+    """Independent of policy RNG, shuffling, batch size and restart position."""
+    if epoch < 1:
+        raise ValueError("Training epochs start at 1")
+    if draws < 1: raise ValueError("Empty draw pool")
+    slot = (epoch - 1) % draws + 1
+    seed = scenario_seed(master, f"train-epoch-v1/{slot}", name)
+    return ArcRealization.generate(101, seed, 0.2)
