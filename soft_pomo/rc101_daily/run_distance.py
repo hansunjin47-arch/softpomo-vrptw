@@ -22,6 +22,11 @@ from online_test import OpenRouterClient, evaluate_instance
 
 SHARED = OUTPUT = ROOT / 'distance_only'
 SPECS = {"Pure5": (5, 0.), "Pure25": (2.5, 0.), "Pure10": (10, 0.), "Raw5": (5, .1), "Raw5_noKL": (5, 0.), "Raw25": (2.5, .1), "Raw10": (10, .1)}
+SPECS.update(B5=(5,.1), B5_noKL=(5,0.), B25=(2.5,.1), B10=(10,.1))
+
+def gate(label):
+    return 'new' if label.startswith('B') else 'always'
+
 TRACE = ['RC101_BASE_TRAIN007','RC101_RAIN_IID001','RC101_ACC_IID001']
 DATA = ROOT / 'dataset'
 tr.data_module.SOURCE = DATA
@@ -136,6 +141,8 @@ def train(label, draws=0):
             '--train-dataset',str(DATA),
             '--out',str(folder),'--snapshot-every','25','--trace-rows','0']
     args += ['--pure','--trace-groups',str(ROOT/'groups.json')] if label.startswith('Pure') else ['--confidence-cache',str(SHARED/f'cache_{late}')]
+    if gate(label)=='new':
+        args.extend(['--gate', 'new'])
     if draws:
         args.extend(['--draws-per-scenario', str(draws)])
     for name in TRACE:
@@ -164,6 +171,9 @@ def test(label,paid,draws=0):
     cfg = tr.read(CODE/'experiment_inputs/fleet_context/config_l5.json')
     cfg['environment']['late_penalty'] = late
     model = tr.FleetContextKimPolicy(**cfg['model']).cuda().eval()
+    if p.get('gate','always') != gate(label):
+        raise ValueError('Checkpoint NEW gate mismatch')
+    model.gate=gate(label)
     model.cross_group_alpha = 0.
     model.load_state_dict(state['model'])
     groups = tr.read(SHARED/f'cache_{late}'/'groups.json')

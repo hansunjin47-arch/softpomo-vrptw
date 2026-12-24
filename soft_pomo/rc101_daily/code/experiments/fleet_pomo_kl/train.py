@@ -46,6 +46,7 @@ def prior_kl(probs, env, alpha=0.):
     b = action_bias(s, BETA, alpha).float().masked_fill(~mask, -torch.inf)
     legal_b = b.masked_fill(~mask, 0)
     guided = (legal_b.amax(1) > legal_b.masked_fill(~mask, torch.inf).amin(1)) & ~env.done
+    guided = guided & env.allow_guidance
     log_prior = b.log_softmax(1)
     p = probs.float()
     # Not xlogy: its gradient at p=0 (illegal actions) is -inf and turns into NaN.
@@ -127,6 +128,7 @@ def main():
     p.add_argument('--match-train20-budget', action='store_true',
                    help='Use the Train20 schedule every 20 case updates')
     p.add_argument('--draws-per-scenario', type=int, default=0)
+    p.add_argument('--gate',choices=['always','new'],default='always')
     args = p.parse_args()
     if not 0 <= args.draws_per_scenario <= args.epochs:
         p.error('Invalid draw pool size')
@@ -162,6 +164,7 @@ def main():
     if len(set(args.trace_rows))!=len(args.trace_rows) or args.snapshot_every<0:
         p.error('Duplicate trace rows or negative snapshot interval')
     net = (FleetContextPolicy if args.pure else FleetContextKimPolicy)(**cfg['model']).cuda()
+    net.gate=args.gate
     net.cross_group_alpha = args.cross_group_alpha
     opt = torch.optim.Adam(net.parameters(), lr=1e-4)
     scaler = torch.amp.GradScaler('cuda', enabled=args.amp)
@@ -172,6 +175,10 @@ def main():
     protocol['travel_time_mean']=1.
     protocol['travel_seed_master']=2026121601
     protocol['scope']='daily-v1'
+    if args.gate=='always':
+        protocol.pop('gate')  # preserve existing Raw/Pure checkpoint protocols
+    elif args.pure:
+        raise ValueError('Pure has no NEW guidance')
     if protocol.pop('draws_per_scenario'):
         protocol['draws_per_scenario'] = args.draws_per_scenario
         protocol['training_draw'] = 'train-epoch-v1'

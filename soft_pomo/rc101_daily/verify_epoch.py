@@ -43,3 +43,23 @@ for name in r.TRACE:
         assert envs[0].stochastic_seed==envs[1].stochastic_seed
         assert envs[0].stochastic_seed!=r.scenario_draw(name).seed
 print('paired env checks OK')
+
+# Compare first-step guidance and the KL mask on the same observable state.
+for name in r.TRACE:
+    row=next(row for row in rows if row['name']==name)
+    inst,public=r.tr.load(row)
+    model=r.tr.FleetContextKimPolicy(**cfg['model']).cpu().eval()
+    model.cross_group_alpha=0.
+    with torch.no_grad():
+        values=[]
+        for label in ('B5','Raw5'):
+            model.gate=r.gate(label)
+            env=Guided(inst,1,cfg['environment'],device='cpu',travel_realization=training_draw(name,1,10))
+            st,enc=model.encode_events(inst,public,batch_size=1)
+            probs=model.probabilities(env.frame(),st,enc,env)
+            kl,active=r.tr.prior_kl(probs,env)
+            assert bool(env.allow_guidance.item())==(label=='Raw5' or row['kind']=='RAIN')
+            if not env.allow_guidance.item():assert kl.item()==0 and not active.item()
+            values.append(probs.clone())
+        assert torch.equal(*values)==(row['kind']=='RAIN')
+print('B/Raw dispatch and KL checks OK')

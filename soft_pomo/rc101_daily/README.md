@@ -41,3 +41,28 @@ Then run the following in separate terminals. The second command needs an approv
 For the first authorized cache creation append --allow-train-paid to Raw5. Test uses cached responses by default. Append --test-only --allow-paid with the same label and draw count only when new test calls are authorized. Pure evaluates automatically.
 
 Omit --draws-per-scenario to use the original fixed Train80. With K positive, each day cycles through K independent draws in order, one per epoch. K=10 uses 800 draws 25 times each. K=250 uses 20,000 draws once each. All copies and vehicles on one day share one factor. The K smaller pools use the first K draws from the same sequence. Fixed Test80 and final train_greedy use the original matrices. Pool runs are under distance_only/train_pool_K/runs. Raw training responses are shared across pool sizes at the same objective. PC-independent preflight uses temporary dummy scores only for adapter checks.
+
+## PC2 follow-up for daily RC101, lateness 5
+
+The B policy enables NEW bias and its KL term during dispatch only when an event is public. It retains routing guidance after dispatch. Raw keeps NEW guidance active. Labels B5 and B5_noKL select initial KL 0.1 and 0. All runs use seed 46, 250 epochs, and the original Test80. Existing unmodified Raw and Pure checkpoints retain their protocol.
+
+Run these commands from the repository root with the existing Python environment.
+
+    python soft_pomo/rc101_daily/run_distance.py check
+    python soft_pomo/rc101_daily/verify_epoch.py
+    python soft_pomo/rc101_daily/pc2_followup.py
+
+The last command prints the plan only. Append the following launcher after the existing PC2 queue or run it while the prior distance-only jobs are finishing in the same checkout.
+
+    python -u soft_pomo/rc101_daily/pc2_followup.py --start
+
+The launcher waits for complete Test80 results for Pure5 K10, Raw5 K10, Raw5 K1 and Raw5_noKL K10. It reads the local distance_only/calls training responses. It never requests paid training responses. Without explicit test authorization, missing test responses pause progression after the pair. To allow new Test requests only when authorized, add --allow-paid to the launcher. Repeat the same command to resume. Failed paid requests are not automatically retried.
+
+| Pair | First lane | Second lane |
+|---|---|---|
+| 1 | B5 K1 | B5 K10 |
+| 2 | Pure5 K250 | Raw5 K250 |
+| 3 | B5 K250 | Raw5_noKL K1 |
+| 4 | B5_noKL K1 | B5_noKL K10 |
+
+K1 uses the original fixed draws and omits --draws-per-scenario. K10 cycles ten draws. K250 draws once per epoch. Per-run logs are named pc2_followup.log. If using a separate checkout, preserve the existing local tracking modifications and point the distance_only folder to the same prior results and response cache before launching. The launcher does not publish results or replace machine-specific Test tracing.

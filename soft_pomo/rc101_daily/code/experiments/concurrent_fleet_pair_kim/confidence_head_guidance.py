@@ -10,7 +10,13 @@ class ConfidenceHeadGuidedPolicy(GuidedPolicy):
     # Heads are fixed from each group's confidence available at t=0.
     new_head_beta = 5.0
 
+    gate='always'
+    def encode_events(self, inst, public, batch_size=1):
+        self.first_report=min((float(e['revealed_at_min']) for e in public),default=math.inf)
+        return super().encode_events(inst,public,batch_size=batch_size)
+
     def probabilities(self, frame, starts, encodings, env):
+        env.allow_guidance = (env.time >= self.first_report) | ~env.dispatch_open | (self.gate=='always')
         beta = float(self.new_head_beta)
         if not math.isfinite(beta) or beta < 0:
             raise ValueError('new_head_beta must be finite and nonnegative')
@@ -23,7 +29,7 @@ class ConfidenceHeadGuidedPolicy(GuidedPolicy):
         finally:
             self.new_customer_epsilon = epsilon
         if beta and not getattr(env, '_new_head_bias_finished', False):
-            active = env.dispatch_open & ~env.done
+            active = env.dispatch_open & ~env.done & env.allow_guidance
             if bool(active.any()):
                 heads = env.guidance.new_head_slots
                 bias = torch.zeros_like(base)
