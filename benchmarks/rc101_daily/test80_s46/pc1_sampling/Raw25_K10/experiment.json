@@ -1,0 +1,27 @@
+{
+  "kl_coef": 0.1,
+  "late": 2.5,
+  "kl_anneal_epochs": 1000,
+  "epochs": 250,
+  "batch": 16,
+  "confidence_cache": "2c66580ada27abaa08a39b30a51c5322046abc18b0ee4a51b5bd19e9161274e9",
+  "rollouts": 100,
+  "cases": 80,
+  "amp": true,
+  "match_train20_budget": true,
+  "seed": 46,
+  "objective": [
+    100,
+    1,
+    2.5
+  ],
+  "beta": 5.0,
+  "method": "POMO shared baseline (concurrent env) + annealed KL(pi || softmax(guidance bias))",
+  "travel_time_cv": 0.2,
+  "travel_time_mean": 1.0,
+  "travel_seed_master": 2026121601,
+  "scope": "daily-v1",
+  "draws_per_scenario": 10,
+  "training_draw": "train-epoch-v1",
+  "sampling": "full shuffled train split per epoch"
+}
