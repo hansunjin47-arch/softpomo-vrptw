@@ -70,7 +70,7 @@ class OnlineTestEnv(GuidedFleetEnv):
 @torch.no_grad()
 def evaluate_instance(model, inst, params, groups, reports, *, template, client,
                       beta=5., group_source='fixed_instance', out=None, amp=True,
-                      request_builder=None, env_class=None):
+                      request_builder=None, env_class=None, trace=None):
     """No test reference simulation. Model and checkpoint are supplied by caller.
 
     API latency pauses the simulator clock; no wall-time delay is modelled.
@@ -99,19 +99,25 @@ def evaluate_instance(model, inst, params, groups, reports, *, template, client,
                                     effective_time_min=float(env.time[0]))
     env = (env_class or OnlineTestEnv)(inst, 1, params, device, groups=groups, scores=scores, beta=beta,
                         reports=reports, on_disclosure=refresh)
+    if trace is not None:
+        trace.attach(env, reports)
     was_training = model.training
     history = []
     model.eval()
     try:
         starts, encodings = model.encode_events(inst, reports)
-        for _ in range(600):
+        for step in range(600):
             if bool(env.done.all()): break
             with torch.autocast(device.type, enabled=amp and device.type=='cuda'):
                 probabilities = model.probabilities(env.frame(), starts, encodings, env)
             action = probabilities.argmax(1)
+            if trace is not None:
+                trace.decision(env, env.frame(), probabilities, action, step + 1, True)
             history.append(dict(clock_min=float(env.time[0]), action_slot=int(action[0])))
             env.step(action, validate=True)
         else: raise RuntimeError('Online test exceeded action bound')
+        if trace is not None:
+            trace.finish(env)
         result = dict(metrics={k:float(v[0]) for k,v in env.metrics().items()},
                       calls=len(calls), history=history, latency_model='paused_simulator_clock')
         if out is not None: write(Path(out)/'result.json', result)

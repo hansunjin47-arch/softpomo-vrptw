@@ -150,7 +150,7 @@ class DecisionTrace:
             def value(x):return float(x.detach().reshape(-1)[r]) if x is not None else None
             adv=value(advantage); k=value(kl)
             self.rows['rollouts'].append(dict(self.key(r),**{name:value(metrics[name]) for name in
-                ('reward','vehicles','travel_time','total_late','unserved')},advantage=adv,
+                ('reward','vehicles','travel_time','total_late','unserved','cost_vehicle','cost_travel','cost_late','cost_unserved')},advantage=adv,
                 pg_contribution=None if adv is None else -adv*value(log_prob),kl_sum=k,
                 kl_coef=float(coef) if k is not None else None,weighted_kl=None if k is None else coef*k))
         for name,rows in self.rows.items():parquet(self.root/(name+'.parquet'),rows)

@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from filelock import FileLock
 import subprocess
 import sys
 
@@ -20,7 +21,18 @@ from experiments.concurrent_fleet_guided.prompts import observed_state
 from experiments.ontology_rag.prompts import request
 from online_test import OpenRouterClient, evaluate_instance
 
+VEHICLE = 100
 SHARED = OUTPUT = ROOT / 'distance_only'
+
+def configure(vehicle,draws=0):
+    global VEHICLE, SHARED, OUTPUT
+    if vehicle <= 0:
+        raise ValueError('Vehicle cost must be positive')
+    VEHICLE=vehicle
+    SHARED=ROOT/'distance_only'
+    if vehicle!=100:
+        SHARED=SHARED/f'vehicle_{vehicle}'
+    OUTPUT=SHARED/f'train_pool_{draws}' if draws else SHARED
 SPECS = {"Pure5": (5, 0.), "Pure25": (2.5, 0.), "Pure10": (10, 0.), "Raw5": (5, .1), "Raw5_noKL": (5, 0.), "Raw25": (2.5, .1), "Raw10": (10, .1)}
 SPECS.update(B5=(5,.1), B5_noKL=(5,0.), B25=(2.5,.1), B10=(10,.1))
 
@@ -46,6 +58,7 @@ def distance_only(req):
     context = json.loads(user["content"])
     if context.pop("base_travel_time_uncertainty") != inputs["distribution"]:
         raise ValueError("Unexpected travel description")
+    context['objective_weights']['vehicle']=VEHICLE
     cols = context["fixed_instance"]["customer_columns"]
     assert {"x", "y"} <= set(cols)
     context["distance"] = "Use Euclidean distance between the supplied (x, y) coordinates as nominal travel time in minutes."
@@ -94,7 +107,8 @@ def check():
         for req in prompts:
             ctx = json.loads(req['messages'][1]['content'])
             assert 'distance' in ctx and 'base_travel_time_uncertainty' not in ctx
-            assert ctx['objective_weights']['late_min'] == late
+            assert ctx['objective_weights']==dict(vehicle=VEHICLE,travel_min=1,late_min=late,unserved_customer=8484.75)
+            assert req['model']=='openai/gpt-5.4'
     print('Daily factors and Raw requests validated. CUDA:',torch.cuda.is_available())
 
 
@@ -117,10 +131,15 @@ def requests(late=5):
 def cache(late, paid):
     client=OpenRouterClient(SHARED/'calls',allow_paid=paid)
     folder=SHARED/f'cache_{late}'
+    (SHARED/'calls').mkdir(parents=True,exist_ok=True)
     scores={}
     for name,req in requests(late):
         ids=json.loads(req['messages'][1]['content'])['selectable_customers']
-        g=parse_test_response(client(req),groups0,ids)
+        path=SHARED/'calls'/digest(req)
+        with FileLock(str(path)+'.lock',timeout=1500):
+            if (path/'response.json').exists() and digest(tr.read(path/'request.json'))!=digest(req):
+                raise ValueError('Cached training request mismatch')
+            g=parse_test_response(client(req),groups0,ids)
         scores[name]=dict(confidence=[dict(cluster=k+1,customer=n,score=v) for k,s in g.items() for n,v in s.items()])
     for row in split['train']:
         n=row['name']
@@ -132,10 +151,31 @@ def cache(late, paid):
     tr.setup(5,portable=True,confidence_cache=folder,dataset=DATA)
 
 
+def verify_cache(late,create=False):
+    folder=SHARED/f'cache_{late}'
+    queries=list(requests(late))
+    assert len(queries)==len(set(digest(req) for _,req in queries))==59
+    for _,req in queries:
+        path=SHARED/'calls'/digest(req)
+        assert digest(tr.read(path/'request.json'))==digest(req)
+        assert (path/'response.json').is_file()
+    assert tr.read(folder/'groups.json')==groups0 and tr.read(folder/'split.json')==split
+    assert len(list((folder/'train_cache').glob('*.json')))==80
+    tr.setup(5,portable=True,confidence_cache=folder,dataset=DATA)
+    sha=hashlib.sha256(b''.join((folder/'train_cache'/(row['name']+'.json')).read_bytes()
+                                 for row in split['train'])).hexdigest()
+    manifest=dict(objective=[VEHICLE,1,late],confidence_cache=sha,
+                  requests={n:digest(q) for n,q in queries})
+    target=folder/'verified.json'
+    if create and not target.exists(): tr.write(target,manifest)
+    if tr.read(target)!=manifest: raise ValueError('Training cache mismatch')
+    return sha
+
+
 def train(label, draws=0):
     late,kl = SPECS[label]
     folder = OUTPUT/'runs'/label
-    args = ['--late',str(late),
+    args = ['--vehicle-cost',str(VEHICLE),'--late',str(late),
             '--cases','80','--epochs','250','--batch','16','--rollouts','100',
             '--match-train20-budget','--kl-anneal-epochs','1000','--kl-coef',str(kl),
             '--train-dataset',str(DATA),
@@ -166,10 +206,12 @@ def test(label,paid,draws=0):
     if p.get('draws_per_scenario',0) != draws:
         raise ValueError('Wrong training draw pool')
     if (p['scope'],p['objective'],p['kl_coef'],state['state']['epoch']) != (
-            'daily-v1',[100,1,late],kl,250):
+            'daily-v1',[VEHICLE,1,late],kl,250):
         raise ValueError('Checkpoint mismatch')
     cfg = tr.read(CODE/'experiment_inputs/fleet_context/config_l5.json')
-    cfg['environment']['late_penalty'] = late
+    if VEHICLE!=100 and (p['vehicle_cost']!=VEHICLE or p['reward_denominator']!=tr.DENOMINATOR):
+        raise ValueError('Vehicle objective mismatch')
+    cfg['environment']=tr.environment(cfg,VEHICLE,late)
     model = tr.FleetContextKimPolicy(**cfg['model']).cuda().eval()
     if p.get('gate','always') != gate(label):
         raise ValueError('Checkpoint NEW gate mismatch')
@@ -183,9 +225,13 @@ def test(label,paid,draws=0):
         if key in initial:
             return initial[key]
         path = SHARED/'calls'/key
-        if not (path/'response.json').exists() and (not paid or (path/'attempted').exists()):
-            raise Missing(key)
-        return client(req)
+        with FileLock(str(path)+'.lock', timeout=1500):
+            if (path/'response.json').exists():
+                if digest(tr.read(path/'request.json')) != key:
+                    raise ValueError('Cached request mismatch')
+            elif not paid or (path/'attempted').exists():
+                raise Missing(key)
+            return client(req)
     out = folder/'test80'
     rows,missing = [],{}
     for row in split['test']:
@@ -195,7 +241,8 @@ def test(label,paid,draws=0):
             inst,reports = tr.load(row)
             try:
                 evaluate_instance(model,inst,cfg['environment'],groups,reports,template=inputs['template'],
-                                  client=lookup,out=dest,beta=5.,request_builder=builder(late),env_class=OnlineEnv)
+                                  client=lookup,out=dest,beta=5.,request_builder=builder(late),env_class=OnlineEnv,
+                                  trace=DecisionTrace(folder/'tracking_test',label,p['seed'],250,name,1,groups=groups))
             except Missing as exc:
                 missing[name] = str(exc)
                 continue
@@ -210,14 +257,14 @@ def test(label,paid,draws=0):
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('label',choices=['check',*SPECS])
+    parser.add_argument('--vehicle-cost',type=int,default=100)
     parser.add_argument('--test-only',action='store_true')
     parser.add_argument('--allow-paid',action='store_true',help='Allow new OpenRouter requests for Test only')
     parser.add_argument('--allow-train-paid',action='store_true',help='Allow up to 59 paid training requests')
     parser.add_argument('--draws-per-scenario',type=int,choices=(0,5,10,25,50,125,250),default=0,
                         help='0 retains original fixed days. Positive K cycles through K draws per training case.')
     args = parser.parse_args()
-    if args.draws_per_scenario:
-        OUTPUT = OUTPUT / f'train_pool_{args.draws_per_scenario}'
+    configure(args.vehicle_cost,args.draws_per_scenario)
 
     if not (ROOT/'travel/manifest.json').exists():
         from prepare import prepare
@@ -229,7 +276,13 @@ if __name__=='__main__':
         label = args.label
         if not args.test_only and not (OUTPUT/'runs'/label/'complete.json').exists():
             if not label.startswith('Pure'):
-                cache(SPECS[label][0], args.allow_train_paid)
+                with FileLock(str(SHARED / f'cache_{SPECS[label][0]}.lock'), timeout=7200):
+                    late=SPECS[label][0]
+                    if VEHICLE!=100 and (SHARED/f'cache_{late}'/'verified.json').exists():
+                        verify_cache(late)
+                    else:
+                        cache(late,args.allow_train_paid)
+                        if VEHICLE!=100: verify_cache(late,create=True)
             train(label, args.draws_per_scenario)
         if not label.startswith('Pure'):
             test(label,args.allow_paid,args.draws_per_scenario)

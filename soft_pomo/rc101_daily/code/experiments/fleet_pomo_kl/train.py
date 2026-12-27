@@ -36,6 +36,12 @@ from experiments.concurrent_fleet_pair.io import write
 from experiments.fleet_alt_rl.state import observe, action_bias
 
 BETA = 5.
+DENOMINATOR = 1696.95
+
+def environment(cfg, vehicle, late):
+    return dict(cfg['environment'], late_penalty=late,
+                vehicle_penalty=vehicle * cfg['environment']['problem_size'] / DENOMINATOR)
+
 
 
 def prior_kl(probs, env, alpha=0.):
@@ -111,6 +117,7 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--kl-coef', type=float, required=True)
     p.add_argument('--cross-group-alpha', type=float, default=0.)
+    p.add_argument('--vehicle-cost', type=int, default=100)
     p.add_argument('--late',type=float,required=True,choices=(2.5,5,10))
     p.add_argument('--trace-scenario', action='append', default=[], help='Repeat for selected training scenarios')
     p.add_argument('--trace-groups', help='Optional group labels for unguided rollout analysis')
@@ -154,7 +161,9 @@ def main():
     else:
         _, source, _, cfg, Env = setup(5, portable=True, confidence_cache=args.confidence_cache, dataset=args.train_dataset)
     data_module.SOURCE = source
-    params = dict(cfg['environment'],late_penalty=args.late)
+    if args.vehicle_cost <= 0:
+        p.error('Vehicle cost must be positive')
+    params = environment(cfg,args.vehicle_cost,args.late)
     train_rows = read(source/'split.json')['train'][:args.cases]
     if args.train_dataset and len(read(source/'split.json')['train']) != args.cases:
         raise ValueError('Requested case count differs from full training split')
@@ -169,8 +178,12 @@ def main():
     opt = torch.optim.Adam(net.parameters(), lr=1e-4)
     scaler = torch.amp.GradScaler('cuda', enabled=args.amp)
     checkpoint = args.out/'checkpoint.pt'
-    protocol = {**vars(args), 'out': str(args.out), 'seed': 46, 'objective': [100, 1, args.late], 'beta': BETA,
+    protocol = {**vars(args), 'out': str(args.out), 'seed': 46, 'objective': [args.vehicle_cost, 1, args.late], 'beta': BETA,
                 'method': 'POMO shared baseline (concurrent env) + annealed KL(pi || softmax(guidance bias))'}
+    if args.vehicle_cost==100:
+        protocol.pop('vehicle_cost')
+    else:
+        protocol['reward_denominator']=DENOMINATOR
     protocol['travel_time_cv']=0.2
     protocol['travel_time_mean']=1.
     protocol['travel_seed_master']=2026121601
@@ -215,6 +228,11 @@ def main():
         del saved
     else:
         write(args.out/'experiment.json', protocol)
+    if args.vehicle_cost!=100:
+        write(args.out/'config.json',dict(environment=params, model=cfg['model'], optimizer=cfg['optimizer'],
+              protocol=protocol, snapshot_every=args.snapshot_every, trace_scenario=args.trace_scenario,
+              trace_rows=args.trace_rows, prompt=None if args.pure else 'distance-only',
+              llm=None if args.pure else 'openai/gpt-5.4'))
     def snapshot(epoch):
         directory=args.out/'checkpoints'
         directory.mkdir(exist_ok=True)
@@ -281,14 +299,18 @@ def main():
                   for name, item in items.items()}
     write(args.out/'train_greedy.json', scores)
     if args.pure and args.train_dataset:
+        from .tracking import DecisionTrace
         test = read(source/'split.json')['test']
+        test_groups = read(Path(args.trace_groups)) if args.trace_groups else None
         assert len({r['name'] for r in test}) == 80
         with torch.inference_mode():
             results = []
             for row in test:
                 item = load(row)
+                trace = DecisionTrace(args.out/'tracking_test', args.out.name, protocol['seed'],
+                                      args.epochs, row['name'], 1, groups=test_groups)
                 metrics, _ = episode(net, Env(item[0], 1, params, device='cuda'), item, 1, 1,
-                                     args.amp, train=False, guided=False)
+                                     args.amp, train=False, guided=False, trace=trace)
                 results.append(dict(name=row['name'], **metrics))
             write(args.out/'test80/results.json', results)
     write(args.out/'complete.json', dict(epochs=args.epochs, train_cases=len(items), protocol=protocol))
