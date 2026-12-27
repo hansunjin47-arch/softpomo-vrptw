@@ -1,0 +1,495 @@
+{
+  "metrics": {
+    "reward": -2.1241064071655273,
+    "vehicles": 17.0,
+    "travel_time": 1894.312255859375,
+    "distance": 1776.205322265625,
+    "total_late": 2.0380096435546875,
+    "late_count": 2.0,
+    "served": 100.0,
+    "unserved": 0.0,
+    "feasible": 1.0,
+    "finish_time": 236.13909912109375,
+    "first_positive_time": 21.831302642822266,
+    "cost_vehicle": 1.0017974376678467,
+    "cost_travel": 1.1163041591644287,
+    "cost_late": 0.006004920229315758,
+    "cost_unserved": 0.0,
+    "cost_distance": 0.0,
+    "cost_late_count": 0.0,
+    "prebook_count": 1.0,
+    "dispatch_end_time": 0.0
+  },
+  "calls": 2,
+  "history": [
+    {
+      "clock_min": 0.0,
+      "action_slot": 13
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 22
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 26
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 30
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 38
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 41
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 44
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 46
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 58
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 62
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 64
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 71
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 82
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 91
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 94
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 68
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 72
+    },
+    {
+      "clock_min": 0.0,
+      "action_slot": 1795
+    },
+    {
+      "clock_min": 21.831302642822266,
+      "action_slot": 182
+    },
+    {
+      "clock_min": 25.624488830566406,
+      "action_slot": 161
+    },
+    {
+      "clock_min": 40.0,
+      "action_slot": 171
+    },
+    {
+      "clock_min": 44.0,
+      "action_slot": 162
+    },
+    {
+      "clock_min": 45.0,
+      "action_slot": 164
+    },
+    {
+      "clock_min": 45.4939079284668,
+      "action_slot": 144
+    },
+    {
+      "clock_min": 47.41386413574219,
+      "action_slot": 111
+    },
+    {
+      "clock_min": 48.15480041503906,
+      "action_slot": 136
+    },
+    {
+      "clock_min": 49.93305587768555,
+      "action_slot": 105
+    },
+    {
+      "clock_min": 51.0,
+      "action_slot": 198
+    },
+    {
+      "clock_min": 51.32495880126953,
+      "action_slot": 176
+    },
+    {
+      "clock_min": 52.0,
+      "action_slot": 152
+    },
+    {
+      "clock_min": 54.896636962890625,
+      "action_slot": 175
+    },
+    {
+      "clock_min": 55.0,
+      "action_slot": 115
+    },
+    {
+      "clock_min": 63.10772705078125,
+      "action_slot": 102
+    },
+    {
+      "clock_min": 63.531673431396484,
+      "action_slot": 122
+    },
+    {
+      "clock_min": 63.75634002685547,
+      "action_slot": 167
+    },
+    {
+      "clock_min": 65.6375732421875,
+      "action_slot": 138
+    },
+    {
+      "clock_min": 66.29112243652344,
+      "action_slot": 188
+    },
+    {
+      "clock_min": 69.0,
+      "action_slot": 112
+    },
+    {
+      "clock_min": 70.29112243652344,
+      "action_slot": 116
+    },
+    {
+      "clock_min": 71.0,
+      "action_slot": 133
+    },
+    {
+      "clock_min": 72.0,
+      "action_slot": 129
+    },
+    {
+      "clock_min": 74.0,
+      "action_slot": 141
+    },
+    {
+      "clock_min": 75.0,
+      "action_slot": 121
+    },
+    {
+      "clock_min": 75.0,
+      "action_slot": 194
+    },
+    {
+      "clock_min": 75.91876220703125,
+      "action_slot": 199
+    },
+    {
+      "clock_min": 76.0,
+      "action_slot": 181
+    },
+    {
+      "clock_min": 81.2391128540039,
+      "action_slot": 184
+    },
+    {
+      "clock_min": 82.4075698852539,
+      "action_slot": 109
+    },
+    {
+      "clock_min": 82.98391723632812,
+      "action_slot": 190
+    },
+    {
+      "clock_min": 83.8995361328125,
+      "action_slot": 107
+    },
+    {
+      "clock_min": 84.0,
+      "action_slot": 187
+    },
+    {
+      "clock_min": 84.29112243652344,
+      "action_slot": 178
+    },
+    {
+      "clock_min": 85.0,
+      "action_slot": 140
+    },
+    {
+      "clock_min": 85.0,
+      "action_slot": 151
+    },
+    {
+      "clock_min": 87.11644744873047,
+      "action_slot": 119
+    },
+    {
+      "clock_min": 87.29112243652344,
+      "action_slot": 128
+    },
+    {
+      "clock_min": 91.31466674804688,
+      "action_slot": 186
+    },
+    {
+      "clock_min": 92.04817962646484,
+      "action_slot": 130
+    },
+    {
+      "clock_min": 96.0,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 100.6987075805664,
+      "action_slot": 135
+    },
+    {
+      "clock_min": 101.3071060180664,
+      "action_slot": 108
+    },
+    {
+      "clock_min": 102.0,
+      "action_slot": 143
+    },
+    {
+      "clock_min": 102.0,
+      "action_slot": 149
+    },
+    {
+      "clock_min": 102.81515502929688,
+      "action_slot": 118
+    },
+    {
+      "clock_min": 102.98983001708984,
+      "action_slot": 126
+    },
+    {
+      "clock_min": 104.23887634277344,
+      "action_slot": 110
+    },
+    {
+      "clock_min": 104.98326110839844,
+      "action_slot": 185
+    },
+    {
+      "clock_min": 105.0,
+      "action_slot": 196
+    },
+    {
+      "clock_min": 105.93158721923828,
+      "action_slot": 153
+    },
+    {
+      "clock_min": 106.46504211425781,
+      "action_slot": 106
+    },
+    {
+      "clock_min": 106.86360168457031,
+      "action_slot": 156
+    },
+    {
+      "clock_min": 108.2186279296875,
+      "action_slot": 134
+    },
+    {
+      "clock_min": 111.00482177734375,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 114.10123443603516,
+      "action_slot": 157
+    },
+    {
+      "clock_min": 115.42739868164062,
+      "action_slot": 197
+    },
+    {
+      "clock_min": 115.81548309326172,
+      "action_slot": 120
+    },
+    {
+      "clock_min": 116.59822845458984,
+      "action_slot": 103
+    },
+    {
+      "clock_min": 118.51386260986328,
+      "action_slot": 148
+    },
+    {
+      "clock_min": 124.02472686767578,
+      "action_slot": 189
+    },
+    {
+      "clock_min": 124.38908386230469,
+      "action_slot": 150
+    },
+    {
+      "clock_min": 125.0,
+      "action_slot": 132
+    },
+    {
+      "clock_min": 129.0,
+      "action_slot": 113
+    },
+    {
+      "clock_min": 130.129150390625,
+      "action_slot": 155
+    },
+    {
+      "clock_min": 131.16635131835938,
+      "action_slot": 146
+    },
+    {
+      "clock_min": 132.0,
+      "action_slot": 124
+    },
+    {
+      "clock_min": 133.68386840820312,
+      "action_slot": 174
+    },
+    {
+      "clock_min": 135.701416015625,
+      "action_slot": 101
+    },
+    {
+      "clock_min": 136.0096435546875,
+      "action_slot": 158
+    },
+    {
+      "clock_min": 138.0,
+      "action_slot": 168
+    },
+    {
+      "clock_min": 140.0,
+      "action_slot": 166
+    },
+    {
+      "clock_min": 142.0,
+      "action_slot": 154
+    },
+    {
+      "clock_min": 143.46578979492188,
+      "action_slot": 193
+    },
+    {
+      "clock_min": 146.4574737548828,
+      "action_slot": 104
+    },
+    {
+      "clock_min": 148.14599609375,
+      "action_slot": 191
+    },
+    {
+      "clock_min": 149.0,
+      "action_slot": 137
+    },
+    {
+      "clock_min": 154.0,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 155.0,
+      "action_slot": 170
+    },
+    {
+      "clock_min": 155.09469604492188,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 155.51516723632812,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 158.0,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 158.34934997558594,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 158.5739288330078,
+      "action_slot": 160
+    },
+    {
+      "clock_min": 159.75634765625,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 161.0,
+      "action_slot": 125
+    },
+    {
+      "clock_min": 161.17169189453125,
+      "action_slot": 117
+    },
+    {
+      "clock_min": 162.0,
+      "action_slot": 177
+    },
+    {
+      "clock_min": 162.8154754638672,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 178.40756225585938,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 178.85226440429688,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 183.00299072265625,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 183.2490692138672,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 183.58741760253906,
+      "action_slot": 180
+    },
+    {
+      "clock_min": 189.50759887695312,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 190.0,
+      "action_slot": 200
+    },
+    {
+      "clock_min": 190.3897705078125,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 202.0,
+      "action_slot": 100
+    },
+    {
+      "clock_min": 204.73251342773438,
+      "action_slot": 100
+    }
+  ],
+  "latency_model": "paused_simulator_clock"
+}
