@@ -1,0 +1,17 @@
+{
+  "event_type": "RAIN",
+  "affected_nodes": [
+    61,
+    68,
+    70
+  ],
+  "regions": [
+    "N"
+  ],
+  "start_min": 24.3593,
+  "end_min": 107.2439,
+  "revealed_at_min": 0.0,
+  "synthetic": true,
+  "rainfall_mm_per_hour": 20,
+  "news_text": "Rainfall intensity of approximately 20 mm/h is forecast in N. The announced disruption window is minute 24.3593 to 107.2439 after dispatch."
+}

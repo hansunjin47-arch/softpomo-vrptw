@@ -1,0 +1,6 @@
+dual/
+distance_only/
+__pycache__/
+*.log
+*.err
+*.lock
