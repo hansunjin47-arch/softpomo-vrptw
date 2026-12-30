@@ -1,0 +1,28 @@
+{
+  "event_type": "ACCIDENT",
+  "affected_nodes": [
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    47,
+    53,
+    60,
+    69,
+    73,
+    78,
+    98
+  ],
+  "regions": [
+    "W"
+  ],
+  "start_min": 22.4579,
+  "end_min": 46.7494,
+  "revealed_at_min": 22.4579,
+  "synthetic": true,
+  "vehicles_involved": 3,
+  "news_text": "A collision involving 3 vehicles is reported in W. The announced disruption window is minute 22.4579 to 46.7494 after dispatch."
+}

@@ -1,0 +1,7 @@
+distance_only/
+shared/calls/
+__pycache__/
+*.log
+*.err
+*.lock
+.env

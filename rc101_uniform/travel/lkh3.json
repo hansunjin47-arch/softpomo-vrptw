@@ -1,0 +1,722 @@
+[
+  {
+    "name": "RC101_RAIN_IID033",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1688.88311830344,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.1149020998281856
+  },
+  {
+    "name": "RC101_RAIN_IID034",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 2058.0005730387516,
+    "total_late": 114.56560773078559,
+    "unserved": 0,
+    "cost": 2.669983565628144
+  },
+  {
+    "name": "RC101_RAIN_IID035",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1644.3154860513998,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.088638725979787
+  },
+  {
+    "name": "RC101_BASE_TEST004",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1441.6890226301634,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.969232459783826
+  },
+  {
+    "name": "RC101_ACC_IID027",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1881.9615541455826,
+    "total_late": 15.097606720393713,
+    "unserved": 0,
+    "cost": 2.273166320603171
+  },
+  {
+    "name": "RC101_ACC_IID028",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1638.1650501940378,
+    "total_late": 3.6819794348534742,
+    "unserved": 0,
+    "cost": 2.095863135253428
+  },
+  {
+    "name": "RC101_ACC_IID029",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1677.0477105177235,
+    "total_late": 1.9670599251596883,
+    "unserved": 0,
+    "cost": 2.1137234509817744
+  },
+  {
+    "name": "RC101_BASE_TEST008",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 2177.617949525701,
+    "total_late": 34.9153809388644,
+    "unserved": 0,
+    "cost": 2.505786766976059
+  },
+  {
+    "name": "RC101_RAIN_IID036",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 2017.398950776742,
+    "total_late": 3.3809532973056946,
+    "unserved": 0,
+    "cost": 2.318455886893114
+  },
+  {
+    "name": "RC101_RAIN_IID037",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 2265.5980948590336,
+    "total_late": 59.74869916018642,
+    "unserved": 0,
+    "cost": 2.630803259176738
+  },
+  {
+    "name": "RC101_BASE_TEST011",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1758.979322267005,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.1562092709078082
+  },
+  {
+    "name": "RC101_RAIN_IID038",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1589.2648368460311,
+    "total_late": 14.652558945236137,
+    "unserved": 0,
+    "cost": 2.099371007732822
+  },
+  {
+    "name": "RC101_ACC_IID030",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1228.8459756682462,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.8438056369770741
+  },
+  {
+    "name": "RC101_BASE_TEST014",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1618.2956326416056,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.073305420101715
+  },
+  {
+    "name": "RC101_BASE_TEST015",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1669.8996172921313,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.103715264027892
+  },
+  {
+    "name": "RC101_ACC_IID031",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1676.720438354862,
+    "total_late": 11.823538324332134,
+    "unserved": 0,
+    "cost": 2.1425723385936664
+  },
+  {
+    "name": "RC101_RAIN_IID039",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1734.0798744298404,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.14153621169147
+  },
+  {
+    "name": "RC101_ACC_IID032",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1643.2688428607155,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0880219469405197
+  },
+  {
+    "name": "RC101_RAIN_IID040",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1424.2664219131375,
+    "total_late": 0.6245141276235131,
+    "unserved": 0,
+    "cost": 1.9608055585322224
+  },
+  {
+    "name": "RC101_ACC_IID033",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1473.0224100352023,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.9876969916822549
+  },
+  {
+    "name": "RC101_ACC_IID034",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 2120.5533437306653,
+    "total_late": 28.072956777523984,
+    "unserved": 0,
+    "cost": 2.451998071609821
+  },
+  {
+    "name": "RC101_ACC_IID035",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1664.5541043779924,
+    "total_late": 29.837235566302127,
+    "unserved": 0,
+    "cost": 2.188479496867617
+  },
+  {
+    "name": "RC101_ACC_IID036",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 2384.622275386494,
+    "total_late": 184.1704983952146,
+    "unserved": 0,
+    "cost": 3.067547521943821
+  },
+  {
+    "name": "RC101_RAIN_IID041",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 2487.6122613878015,
+    "total_late": 189.5376173440472,
+    "unserved": 0,
+    "cost": 3.144052770033317
+  },
+  {
+    "name": "RC101_BASE_TEST025",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1923.4147785563882,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.2531098609601865
+  },
+  {
+    "name": "RC101_BASE_TEST026",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1517.2224704910077,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.013743758207966
+  },
+  {
+    "name": "RC101_BASE_TEST027",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1473.9994302763132,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.9882727424357307
+  },
+  {
+    "name": "RC101_BASE_TEST028",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1546.8322512440714,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0311925815398633
+  },
+  {
+    "name": "RC101_RAIN_IID042",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1551.2155358811412,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0337756185398166
+  },
+  {
+    "name": "RC101_ACC_IID037",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1417.249430969388,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.9548303903882778
+  },
+  {
+    "name": "RC101_ACC_IID038",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1494.8202991603146,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0005423254428916
+  },
+  {
+    "name": "RC101_RAIN_IID043",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1305.3257098989945,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.8888745749132232
+  },
+  {
+    "name": "RC101_BASE_TEST033",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1516.7484107123994,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0134643983101443
+  },
+  {
+    "name": "RC101_ACC_IID039",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 2338.6650519897244,
+    "total_late": 162.98296312479079,
+    "unserved": 0,
+    "cost": 2.978036988487391
+  },
+  {
+    "name": "RC101_RAIN_IID044",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 2062.924010192429,
+    "total_late": 93.63329458640567,
+    "unserved": 0,
+    "cost": 2.611208629084214
+  },
+  {
+    "name": "RC101_ACC_IID040",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1988.0708416351572,
+    "total_late": 30.45769298649057,
+    "unserved": 0,
+    "cost": 2.3809536560108486
+  },
+  {
+    "name": "RC101_BASE_TEST037",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1709.9610175629275,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.1273231489218465
+  },
+  {
+    "name": "RC101_ACC_IID041",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1569.0871309342563,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0443072164378777
+  },
+  {
+    "name": "RC101_ACC_IID042",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1551.185853615506,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.033758127001683
+  },
+  {
+    "name": "RC101_BASE_TEST040",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1904.341693874712,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.241870234169959
+  },
+  {
+    "name": "RC101_ACC_IID043",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1857.593905214498,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.214322110383039
+  },
+  {
+    "name": "RC101_RAIN_IID045",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1067.6759994498177,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.7488293700166875
+  },
+  {
+    "name": "RC101_ACC_IID044",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1215.4871512888974,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.8359333812362755
+  },
+  {
+    "name": "RC101_BASE_TEST044",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 854.5017628268114,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.6232073796085986
+  },
+  {
+    "name": "RC101_ACC_IID045",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 2547.7828488990403,
+    "total_late": 310.66361919722675,
+    "unserved": 0,
+    "cost": 3.536404104354974
+  },
+  {
+    "name": "RC101_ACC_IID046",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1953.5139720896411,
+    "total_late": 26.980284943643483,
+    "unserved": 0,
+    "cost": 2.3503434967487897
+  },
+  {
+    "name": "RC101_RAIN_IID046",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1715.8806806118662,
+    "total_late": 7.036056998679868,
+    "unserved": 0,
+    "cost": 2.151543042284844
+  },
+  {
+    "name": "RC101_BASE_TEST048",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1185.498623700177,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.8182613652141646
+  },
+  {
+    "name": "RC101_ACC_IID047",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1366.4910084968901,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.9249188299578008
+  },
+  {
+    "name": "RC101_RAIN_IID047",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1742.5504678273132,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.146527869311007
+  },
+  {
+    "name": "RC101_RAIN_IID048",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1331.8542185241054,
+    "total_late": 0.17658334595603264,
+    "unserved": 0,
+    "cost": 1.9050279237772978
+  },
+  {
+    "name": "RC101_BASE_TEST052",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1688.4372219869003,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.1146393364488643
+  },
+  {
+    "name": "RC101_RAIN_IID049",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 2066.161531408606,
+    "total_late": 9.255929526070119,
+    "unserved": 0,
+    "cost": 2.3645017113285345
+  },
+  {
+    "name": "RC101_ACC_IID048",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1628.2488837023013,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0791707968427477
+  },
+  {
+    "name": "RC101_ACC_IID049",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1602.2803779584856,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.063867749761917
+  },
+  {
+    "name": "RC101_BASE_TEST056",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 2035.6927675874351,
+    "total_late": 5.760841380568536,
+    "unserved": 0,
+    "cost": 2.3362485485667093
+  },
+  {
+    "name": "RC101_ACC_IID050",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 2001.431188665159,
+    "total_late": 2.704342094115077,
+    "unserved": 0,
+    "cost": 2.307052593851165
+  },
+  {
+    "name": "RC101_BASE_TEST058",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 2161.084881334949,
+    "total_late": 31.01335535019706,
+    "unserved": 0,
+    "cost": 2.4845467798614775
+  },
+  {
+    "name": "RC101_ACC_IID051",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1358.7289912042258,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.9203447309609747
+  },
+  {
+    "name": "RC101_BASE_TEST060",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1974.4170285924322,
+    "total_late": 1.223414613747991,
+    "unserved": 0,
+    "cost": 2.286769852771839
+  },
+  {
+    "name": "RC101_ACC_IID052",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 2252.8035003210366,
+    "total_late": 56.91002642575715,
+    "unserved": 0,
+    "cost": 2.6148994563480494
+  },
+  {
+    "name": "RC101_ACC_IID053",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1650.418750760358,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0922353344296285
+  },
+  {
+    "name": "RC101_ACC_IID054",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 2029.555880342224,
+    "total_late": 37.39480804988858,
+    "unserved": 0,
+    "cost": 2.4258404317108146
+  },
+  {
+    "name": "RC101_ACC_IID055",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 2616.17448520875,
+    "total_late": 326.99347541890404,
+    "unserved": 0,
+    "cost": 3.624822099828086
+  },
+  {
+    "name": "RC101_ACC_IID056",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1704.9355943058738,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.124361704414316
+  },
+  {
+    "name": "RC101_RAIN_IID050",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1137.8857958385263,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.7902034802666702
+  },
+  {
+    "name": "RC101_BASE_TEST067",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1735.9650507780775,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.1426471320770073
+  },
+  {
+    "name": "RC101_ACC_IID057",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1731.5589591619323,
+    "total_late": 0.44551529793176314,
+    "unserved": 0,
+    "cost": 2.141363349333564
+  },
+  {
+    "name": "RC101_ACC_IID058",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 2231.2555172094217,
+    "total_late": 59.126646585738584,
+    "unserved": 0,
+    "cost": 2.6087325791202534
+  },
+  {
+    "name": "RC101_RAIN_IID051",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1817.8931832027683,
+    "total_late": 17.86451435035403,
+    "unserved": 0,
+    "cost": 2.2435638969648712
+  },
+  {
+    "name": "RC101_BASE_TEST071",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 2036.8357951213632,
+    "total_late": 5.901080380844334,
+    "unserved": 0,
+    "cost": 2.3373353351752173
+  },
+  {
+    "name": "RC101_RAIN_IID052",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 2016.6389577039536,
+    "total_late": 4.091443223000027,
+    "unserved": 0,
+    "cost": 2.3201014607495525
+  },
+  {
+    "name": "RC101_RAIN_IID053",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1709.5000551619362,
+    "total_late": 20.41210385487024,
+    "unserved": 0,
+    "cost": 2.187195011306336
+  },
+  {
+    "name": "RC101_BASE_TEST074",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 2065.2251255866254,
+    "total_late": 10.28910264664843,
+    "unserved": 0,
+    "cost": 2.3669941004860884
+  },
+  {
+    "name": "RC101_ACC_IID059",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1504.0736452262145,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0059952533817818
+  },
+  {
+    "name": "RC101_BASE_TEST076",
+    "kind": "BASE",
+    "vehicles": 19,
+    "travel_time": 1223.0201316946775,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 1.8403725105010034
+  },
+  {
+    "name": "RC101_ACC_IID060",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1484.793606089561,
+    "total_late": 57.478839940612104,
+    "unserved": 0,
+    "cost": 2.163992931902897
+  },
+  {
+    "name": "RC101_RAIN_IID054",
+    "kind": "RAIN",
+    "vehicles": 19,
+    "travel_time": 1603.9897973400862,
+    "total_late": 3.948069283011762,
+    "unserved": 0,
+    "cost": 2.0765079370371224
+  },
+  {
+    "name": "RC101_ACC_IID061",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1619.6638086185003,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.0741116760178557
+  },
+  {
+    "name": "RC101_ACC_IID062",
+    "kind": "ACCIDENT",
+    "vehicles": 19,
+    "travel_time": 1733.7722338676906,
+    "total_late": 0.0,
+    "unserved": 0,
+    "cost": 2.141354921398798
+  }
+]
