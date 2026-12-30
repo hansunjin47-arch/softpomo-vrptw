@@ -1,0 +1,74 @@
+{
+  "environment": {
+    "problem_size": 100,
+    "pomo_size": 100,
+    "late_count_penalty": 0.0,
+    "late_penalty": 10.0,
+    "vehicle_penalty": 11.785851085771531,
+    "unserved_penalty": 500.0,
+    "D_max": 12.0,
+    "Lt_max": 7.070625000000001,
+    "dist_penalty_weight": 0.0,
+    "time_penalty": 1.0,
+    "TT_max": 7.070625000000001,
+    "protect_last_service_vehicle": true,
+    "normalize_advantage_std": true,
+    "require_dispatch_capacity": true
+  },
+  "model": {
+    "embedding_dim": 128,
+    "encoder_layer_num": 6,
+    "head_num": 8,
+    "qkv_dim": 16,
+    "ff_hidden_dim": 512,
+    "eval_type": "argmax",
+    "logit_clipping": 10.0,
+    "learn_first_customer": true
+  },
+  "optimizer": {
+    "optimizer": {
+      "lr": 0.0001
+    }
+  },
+  "protocol": {
+    "kl_coef": 0.1,
+    "vehicle_cost": 200,
+    "late": 10.0,
+    "kl_anneal_epochs": 1000,
+    "epochs": 250,
+    "batch": 16,
+    "confidence_cache": "7567d8d904cf74717e8b9d6d78b1a16962aa480632e6f49fd1ca19c5f2c3f6f7",
+    "rollouts": 100,
+    "cases": 80,
+    "amp": true,
+    "match_train20_budget": true,
+    "gate": "new",
+    "seed": 46,
+    "objective": [
+      200,
+      1,
+      10.0
+    ],
+    "beta": 5.0,
+    "method": "POMO shared baseline (concurrent env) + annealed KL(pi || softmax(guidance bias))",
+    "reward_denominator": 1696.95,
+    "travel_time_cv": 0.2,
+    "travel_time_mean": 1.0,
+    "travel_seed_master": 2026121601,
+    "scope": "daily-v1",
+    "draws_per_scenario": 10,
+    "training_draw": "train-epoch-v1",
+    "sampling": "full shuffled train split per epoch"
+  },
+  "snapshot_every": 25,
+  "trace_scenario": [
+    "RC101_BASE_TRAIN007",
+    "RC101_RAIN_IID001",
+    "RC101_ACC_IID001"
+  ],
+  "trace_rows": [
+    0
+  ],
+  "prompt": "distance-only",
+  "llm": "openai/gpt-5.4"
+}
