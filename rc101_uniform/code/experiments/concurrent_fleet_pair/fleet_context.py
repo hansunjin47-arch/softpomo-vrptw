@@ -24,7 +24,11 @@ class FleetContextPolicy(BasePolicy):
         nn.init.zeros_(self.fleet_out.weight)
 
     def probabilities(self, frame, starts, encodings, env):
-        width = max(1, int(env.k.max()))
+        width = getattr(env, '_closed_fleet_width', None)
+        if width is None:
+            width = max(1, int(env.k.max()))
+            if getattr(env, 'routing_only', False):
+                env._closed_fleet_width = width
         # Clone to preserve the observed state during activation recomputation.
         self._fleet_snapshot = tuple(x[:, :width].clone() for x in
             (env.node, env.target, env.pending, env.status, env.load))

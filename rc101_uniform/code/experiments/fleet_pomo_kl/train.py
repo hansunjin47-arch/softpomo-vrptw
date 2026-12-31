@@ -76,7 +76,7 @@ def episode(net, env, item, batch, rollouts, amp=True, train=True, guided=True, 
                         kl, guided_rows = prior_kl(regularized,env,net.cross_group_alpha,True)
                         if net.variant=='raw_uniform':del env.entropy_probs
                     kls.append(kl)
-                    guided_steps += int(guided_rows.sum())
+                    guided_steps += guided_rows.sum()
                 else:
                     kls.append(torch.zeros(env.count, device=env.device))
             if trace is not None:
@@ -96,6 +96,7 @@ def episode(net, env, item, batch, rollouts, amp=True, train=True, guided=True, 
     log_prob = torch.stack(logps, 1).sum(1).reshape(batch, rollouts)
     kl = torch.stack(kls, 1).sum(1)
     if trace is not None: trace.finish(env,advantage,log_prob,kl,coef)
+    guided_steps = int(guided_steps)
     out.update(best_rollout_reward=float(reward.max(1).values.mean()),
                kl_per_trajectory=float(kl.detach().mean()),
                kl_per_guided_step=float(kl.detach().sum()/max(1, guided_steps)),
@@ -208,6 +209,7 @@ def main():
         net.load_state_dict(saved['model']); opt.load_state_dict(saved['opt']); scaler.load_state_dict(saved['scaler'])
         state = saved['state']
         random.setstate(saved['python_rng']); torch.set_rng_state(saved['rng']); torch.cuda.set_rng_state(saved['cuda_rng'])
+        print('optimized resume', args.out.name, 'completed epoch', state['epoch'], 'next', state['epoch']+1, flush=True)
         del saved
     else:
         write(args.out/'experiment.json', protocol)

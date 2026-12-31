@@ -23,16 +23,15 @@ class GuidedEnv(TensorFleetEnv):
         self.guidance = ConfidenceGuidance(self, groups, scores, beta)
         self.recorded_history = []
 
-    def step(self, action, validate=False):
-        new, vehicle, dest = self.decode_action(action)
-        live = ~self.done
+    def _before_move(self, new, vehicle, dest, live):
         if self.count == 1:
             self.recorded_history.append(torch.stack([self.time, vehicle, dest, new, live], 1).clone())
-        ids = self.ids[new & live]
-        vehicles = vehicle[new & live].clone()
-        groups = self.guidance.membership[dest[new & live]]
-        super().step(action, validate)
-        self.guidance.vehicle_group[ids, vehicles] = groups
+
+    def _after_move(self, new, vehicle, dest, live):
+        if self.routing_only:
+            return
+        ids = (new & live).nonzero(as_tuple=True)[0]
+        self.guidance.vehicle_group[ids, vehicle[ids]] = self.guidance.membership[dest[ids]]
 
     def update_event_confidence(self, scores, *, revealed_at_min, effective_time_min):
         if effective_time_min < revealed_at_min:

@@ -76,16 +76,21 @@ class FleetPolicy(ReferencePolicy):
         q = frame['node'].size(1)
         # One new-vehicle query plus the existing-vehicle queries. After initial
         # dispatch only the environment-selected vehicle remains (q=1).
-        nodes = torch.cat([torch.zeros(env.count, 1, dtype=torch.long, device=env.device), frame['node']], 1)
-        loads = torch.cat([torch.ones(env.count, 1, device=env.device), frame['load']], 1)
-        times = frame['time'][:, None].expand(-1, q + 1)
-        new_valid = torch.cat([torch.zeros(env.count, 1, dtype=torch.bool, device=env.device), mask[:, :n]], 1)
-        valid = torch.cat([new_valid[:, None, :], mask[:, n:].reshape(env.count, q, n + 1)], 1)
-        prebook = torch.cat([torch.zeros(env.count, 1, dtype=torch.bool, device=env.device), frame['prebook']], 1)
-        columns = valid.any(dim=(0, 2)).nonzero().flatten()
-        # Avoid scoring NEW or unused vehicle slots once dispatch has closed.
-        if not columns.numel():
-            columns = torch.zeros(1, dtype=torch.long, device=env.device)
+        routing_only = getattr(env, 'routing_only', False) and q == 1
+        if routing_only:
+            # Keep the original NEW prefix in the output, including trace logits.
+            valid = mask[:, n:].reshape(env.count, 1, n + 1)
+        else:
+            nodes = torch.cat([torch.zeros(env.count, 1, dtype=torch.long, device=env.device), frame['node']], 1)
+            loads = torch.cat([torch.ones(env.count, 1, device=env.device), frame['load']], 1)
+            times = frame['time'][:, None].expand(-1, q + 1)
+            new_valid = torch.cat([torch.zeros(env.count, 1, dtype=torch.bool, device=env.device), mask[:, :n]], 1)
+            valid = torch.cat([new_valid[:, None, :], mask[:, n:].reshape(env.count, q, n + 1)], 1)
+            prebook = torch.cat([torch.zeros(env.count, 1, dtype=torch.bool, device=env.device), frame['prebook']], 1)
+            columns = valid.any(dim=(0, 2)).nonzero().flatten()
+            # Avoid scoring NEW or unused vehicle slots once dispatch has closed.
+            if not columns.numel():
+                columns = torch.zeros(1, dtype=torch.long, device=env.device)
         stage = torch.zeros(env.count, dtype=torch.long, device=env.device)
         for start in starts:
             stage += (frame['time'] >= start).long()
@@ -94,23 +99,29 @@ class FleetPolicy(ReferencePolicy):
             if not bool((stage == index).any()):
                 continue
             batch = encoded.size(0)
-            selected_valid = valid[:, columns].reshape(batch, -1, n + 1)
-            fields = [x[:, columns].reshape(batch, -1) for x in (nodes, loads, times, prebook)]
-            if self.pack_queries and columns.numel() > 1:
-                exists = selected_valid.any(-1)
-                width = max(1, int(exists.sum(1).max()))
-                indices = exists.int().argsort(dim=1, descending=True, stable=True)[:, :width]
-                packed = [x.gather(1, indices).reshape(-1) for x in fields]
-                packed_valid = selected_valid.gather(1, indices[:, :, None].expand(-1, -1, n + 1))
-                values = self._pair_scores(encoded, *packed[:3], packed_valid.reshape(-1, n + 1), env, packed[3])
-                selected = values.new_zeros(selected_valid.shape).scatter(
-                    1, indices[:, :, None].expand(-1, -1, n + 1), values.reshape(batch, width, n + 1))
+            if routing_only:
+                selected = self._pair_scores(
+                    encoded, frame['node'].reshape(-1), frame['load'].reshape(-1),
+                    frame['time'], valid.reshape(-1, n + 1), env, frame['prebook'].reshape(-1))
+                values = torch.cat([selected.new_zeros(env.count, n), selected.reshape(env.count, n + 1)], 1)
             else:
-                selected = self._pair_scores(encoded, *(x.reshape(-1) for x in fields[:3]),
-                    selected_valid.reshape(-1, n + 1), env, fields[3].reshape(-1))
-            scores = selected.new_zeros(env.count, q + 1, n + 1).index_copy(
-                1, columns, selected.reshape(env.count, columns.numel(), n + 1))
-            values = torch.cat([scores[:, 0, 1:], scores[:, 1:].flatten(1)], 1)
+                selected_valid = valid[:, columns].reshape(batch, -1, n + 1)
+                fields = [x[:, columns].reshape(batch, -1) for x in (nodes, loads, times, prebook)]
+                if self.pack_queries and columns.numel() > 1:
+                    exists = selected_valid.any(-1)
+                    width = max(1, int(exists.sum(1).max()))
+                    indices = exists.int().argsort(dim=1, descending=True, stable=True)[:, :width]
+                    packed = [x.gather(1, indices).reshape(-1) for x in fields]
+                    packed_valid = selected_valid.gather(1, indices[:, :, None].expand(-1, -1, n + 1))
+                    values = self._pair_scores(encoded, *packed[:3], packed_valid.reshape(-1, n + 1), env, packed[3])
+                    selected = values.new_zeros(selected_valid.shape).scatter(
+                        1, indices[:, :, None].expand(-1, -1, n + 1), values.reshape(batch, width, n + 1))
+                else:
+                    selected = self._pair_scores(encoded, *(x.reshape(-1) for x in fields[:3]),
+                        selected_valid.reshape(-1, n + 1), env, fields[3].reshape(-1))
+                scores = selected.new_zeros(env.count, q + 1, n + 1).index_copy(
+                    1, columns, selected.reshape(env.count, columns.numel(), n + 1))
+                values = torch.cat([scores[:, 0, 1:], scores[:, 1:].flatten(1)], 1)
             combined = values if combined is None else torch.where((stage == index)[:, None], values, combined)
         safe = mask.clone()
         safe[:, 0] |= ~safe.any(1)
@@ -120,4 +131,4 @@ class FleetPolicy(ReferencePolicy):
             env.decision_trace.raw_probs = probabilities.detach().index_select(0, env.decision_trace.indices)
             env.decision_trace.guided_probs = env.decision_trace.raw_probs
         epsilon = self.new_customer_epsilon if self.training else 0.0
-        return mix_new_customers(probabilities, mask, n, epsilon)
+        return probabilities if routing_only else mix_new_customers(probabilities, mask, n, epsilon)

@@ -58,7 +58,14 @@ class TensorFleetEnv(ReferenceEnv):
         if 'pair_frame' in self._state_cache:
             return self._state_cache['pair_frame']
         active_dispatch = self.dispatch_open & ~self.done
-        q = max(1, int(self.k.masked_fill(~active_dispatch, 0).max()))
+        # Dispatch is irreversible. Sentinel -1 distinguishes a closed batch
+        # from an open batch with zero vehicles at the initial decision.
+        if not getattr(self, 'routing_only', False):
+            width = int(self.k.masked_fill(~active_dispatch, -1).max())
+            self.routing_only = width < 0
+            q = max(1, width)
+        else:
+            q = 1
         slots = torch.arange(q, device=self.device)[None].expand(self.count, -1)
         selected, ready, _ = self.next_vehicle()
         vehicles = torch.where(active_dispatch[:, None], slots, selected[:, None])
@@ -130,7 +137,7 @@ class TensorFleetEnv(ReferenceEnv):
         self.available[idx] = torch.maximum(now + duration, self.open[dest]) + self.service[dest]
         if not charged:
             self.load[idx] -= torch.where(dest > 0, self.demand[dest], 0.)
-        self.customer[rows[dest > 0], dest[dest > 0]] = 1
+        self.customer[rows, dest] = torch.where(dest > 0, 1, self.customer[rows, dest])
         self._state_cache.clear()
 
     def _settle(self):
@@ -147,8 +154,8 @@ class TensorFleetEnv(ReferenceEnv):
                 continue
             free = (self.customer[:, 1:] == 0).any(1)
             close = self.dispatch_open & ((self.k >= self.v) | ~free)
-            self.dispatch_open[close] = False
-            self.dispatch_end_time[close] = self.time[close]
+            self.dispatch_open &= ~close
+            self.dispatch_end_time = torch.where(close, self.time, self.dispatch_end_time)
             self._state_cache.clear()
             ready = (self.status == 3).any(1)
             advance = ~self.dispatch_open & ~self.done & ~ready
@@ -158,7 +165,7 @@ class TensorFleetEnv(ReferenceEnv):
             completion = self.available.masked_fill(~moving_customer, torch.inf).amin(1)
             returns = self.arrival.masked_fill((self.status != 1) | (self.target != 0), torch.inf).amin(1)
             next_time = torch.minimum(completion, returns)
-            if not bool(torch.isfinite(next_time[advance]).all()):
+            if not bool((~advance | torch.isfinite(next_time)).all()):
                 raise RuntimeError('No event for live rollout')
             self.time = torch.where(advance, next_time, self.time)
             self.first_positive = torch.where((self.first_positive < 0) & (self.time > 0),
@@ -170,22 +177,31 @@ class TensorFleetEnv(ReferenceEnv):
         if validate and not bool((self.mask()[self.ids, action] | ~live).all()):
             raise ValueError('Invalid pair action')
         new, vehicle, dest = self.decode_action(action)
+        self._before_move(new, vehicle, dest, live)
         closing = live & ~new & self.dispatch_open
-        self.dispatch_open[closing] = False
-        self.dispatch_end_time[closing] = self.time[closing]
+        self.dispatch_open &= ~closing
+        self.dispatch_end_time = torch.where(closing, self.time, self.dispatch_end_time)
         defer = closing & (self.status[self.ids, vehicle] != 3)
-        rows = self.ids[defer]
-        v = vehicle[defer]
-        d = dest[defer]
+        rows = defer.nonzero(as_tuple=True)[0]
+        v = vehicle[rows]
+        d = dest[rows]
         self.pending[rows, v] = d
         self.load[rows, v] -= torch.where(d > 0, self.demand[d], 0.)
-        self.customer[rows[d > 0], d[d > 0]] = 1
+        self.customer[rows, d] = torch.where(d > 0, 1, self.customer[rows, d])
         self.prebook_count += defer.long()
         self.k += (new & live).long()
         self.last_vehicle = vehicle
         immediate = live & ~defer
-        self._depart(self.ids[immediate], vehicle[immediate], dest[immediate])
+        go = immediate.nonzero(as_tuple=True)[0]
+        self._depart(go, vehicle[go], dest[go])
         self._settle()
+        self._after_move(new, vehicle, dest, live)
+
+    def _before_move(self, new, vehicle, dest, live):
+        pass
+
+    def _after_move(self, new, vehicle, dest, live):
+        pass
 
     def metrics(self):
         return dict(super().metrics(), prebook_count=self.prebook_count,

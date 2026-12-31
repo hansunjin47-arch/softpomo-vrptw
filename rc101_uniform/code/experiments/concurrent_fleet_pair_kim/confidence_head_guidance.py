@@ -49,5 +49,7 @@ class ConfidenceHeadGuidedPolicy(GuidedPolicy):
                 env._new_head_bias_finished = True
         if getattr(env, 'decision_trace', None) is not None:
             env.decision_trace.guided_probs = base.detach().index_select(0, env.decision_trace.indices)
+        if getattr(env,'routing_only',False):
+            return base
         return mix_new_customers(base, frame['mask'], env.n,
                                  epsilon if self.training else 0.)
