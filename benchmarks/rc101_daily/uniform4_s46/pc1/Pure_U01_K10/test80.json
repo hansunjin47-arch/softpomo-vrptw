@@ -1,0 +1,642 @@
+[
+  {
+    "name": "RC101_RAIN_IID033",
+    "reward": -1.8508058786392212,
+    "vehicles": 15.0,
+    "travel_time": 1628.028564453125,
+    "total_late": 5.0785675048828125,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID034",
+    "reward": -2.4450297355651855,
+    "vehicles": 15.0,
+    "travel_time": 2086.737060546875,
+    "total_late": 224.94241333007812,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID035",
+    "reward": -1.8239336013793945,
+    "vehicles": 15.0,
+    "travel_time": 1583.469482421875,
+    "total_late": 4.661895751953125,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST004",
+    "reward": -1.6920177936553955,
+    "vehicles": 15.0,
+    "travel_time": 1368.62890625,
+    "total_late": 1.0562973022460938,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID027",
+    "reward": -2.027944326400757,
+    "vehicles": 15.0,
+    "travel_time": 1818.8240966796875,
+    "total_late": 48.99835968017578,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID028",
+    "reward": -1.956749439239502,
+    "vehicles": 15.0,
+    "travel_time": 1602.00732421875,
+    "total_late": 87.39942932128906,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID029",
+    "reward": -1.8697770833969116,
+    "vehicles": 15.0,
+    "travel_time": 1618.4091796875,
+    "total_late": 21.8035888671875,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST008",
+    "reward": -2.313861608505249,
+    "vehicles": 15.0,
+    "travel_time": 2095.476806640625,
+    "total_late": 132.4122772216797,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID036",
+    "reward": -2.2015788555145264,
+    "vehicles": 15.0,
+    "travel_time": 1962.2213134765625,
+    "total_late": 109.49909210205078,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID037",
+    "reward": -2.4947779178619385,
+    "vehicles": 15.0,
+    "travel_time": 2187.497802734375,
+    "total_late": 218.40618896484375,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST011",
+    "reward": -1.89608633518219,
+    "vehicles": 15.0,
+    "travel_time": 1690.305419921875,
+    "total_late": 10.903274536132812,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID038",
+    "reward": -1.8553471565246582,
+    "vehicles": 15.0,
+    "travel_time": 1553.8270263671875,
+    "total_late": 37.84172821044922,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID030",
+    "reward": -1.572265386581421,
+    "vehicles": 15.0,
+    "travel_time": 1168.0556640625,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST014",
+    "reward": -1.8068444728851318,
+    "vehicles": 15.0,
+    "travel_time": 1545.4949951171875,
+    "total_late": 8.251914978027344,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST015",
+    "reward": -1.8373438119888306,
+    "vehicles": 15.0,
+    "travel_time": 1604.7032470703125,
+    "total_late": 5.2708892822265625,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID031",
+    "reward": -1.8483529090881348,
+    "vehicles": 15.0,
+    "travel_time": 1613.506591796875,
+    "total_late": 9.222450256347656,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID039",
+    "reward": -1.8778085708618164,
+    "vehicles": 15.0,
+    "travel_time": 1666.2777099609375,
+    "total_late": 8.107818603515625,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID032",
+    "reward": -1.839532732963562,
+    "vehicles": 15.0,
+    "travel_time": 1593.2354736328125,
+    "total_late": 11.343788146972656,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID040",
+    "reward": -1.689570426940918,
+    "vehicles": 15.0,
+    "travel_time": 1366.585693359375,
+    "total_late": 0.21234130859375,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID033",
+    "reward": -1.7098000049591064,
+    "vehicles": 15.0,
+    "travel_time": 1396.5186767578125,
+    "total_late": 1.9705963134765625,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID034",
+    "reward": -2.314397096633911,
+    "vehicles": 15.0,
+    "travel_time": 2041.275146484375,
+    "total_late": 154.45628356933594,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID035",
+    "reward": -1.8627824783325195,
+    "vehicles": 15.0,
+    "travel_time": 1599.215576171875,
+    "total_late": 24.733245849609375,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID036",
+    "reward": -2.543195962905884,
+    "vehicles": 15.0,
+    "travel_time": 2231.904296875,
+    "total_late": 233.5088653564453,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID041",
+    "reward": -2.9579200744628906,
+    "vehicles": 15.0,
+    "travel_time": 2373.5556640625,
+    "total_late": 458.35455322265625,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST025",
+    "reward": -2.039763927459717,
+    "vehicles": 15.0,
+    "travel_time": 1850.86328125,
+    "total_late": 44.205604553222656,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST026",
+    "reward": -1.7413848638534546,
+    "vehicles": 15.0,
+    "travel_time": 1440.3345947265625,
+    "total_late": 5.8834075927734375,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST027",
+    "reward": -1.7121068239212036,
+    "vehicles": 15.0,
+    "travel_time": 1399.3018798828125,
+    "total_late": 2.4230880737304688,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST028",
+    "reward": -1.7616264820098877,
+    "vehicles": 15.0,
+    "travel_time": 1468.444091796875,
+    "total_late": 8.379180908203125,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID042",
+    "reward": -1.7756160497665405,
+    "vehicles": 15.0,
+    "travel_time": 1492.949462890625,
+    "total_late": 8.072799682617188,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID037",
+    "reward": -1.6748911142349243,
+    "vehicles": 15.0,
+    "travel_time": 1340.625732421875,
+    "total_late": 0.6322784423828125,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID038",
+    "reward": -1.7352209091186523,
+    "vehicles": 15.0,
+    "travel_time": 1435.1129150390625,
+    "total_late": 3.7880096435546875,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID043",
+    "reward": -1.6169281005859375,
+    "vehicles": 15.0,
+    "travel_time": 1243.84619140625,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST033",
+    "reward": -1.7410609722137451,
+    "vehicles": 15.0,
+    "travel_time": 1439.8848876953125,
+    "total_late": 5.843452453613281,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID039",
+    "reward": -2.536639928817749,
+    "vehicles": 15.0,
+    "travel_time": 2205.4580078125,
+    "total_late": 239.63714599609375,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID044",
+    "reward": -2.2197513580322266,
+    "vehicles": 15.0,
+    "travel_time": 1902.6361083984375,
+    "total_late": 145.6683349609375,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID040",
+    "reward": -2.1232564449310303,
+    "vehicles": 15.0,
+    "travel_time": 1928.34375,
+    "total_late": 69.8864974975586,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST037",
+    "reward": -1.863331913948059,
+    "vehicles": 15.0,
+    "travel_time": 1643.200927734375,
+    "total_late": 7.512054443359375,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID041",
+    "reward": -1.8120534420013428,
+    "vehicles": 15.0,
+    "travel_time": 1512.034912109375,
+    "total_late": 25.171630859375,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID042",
+    "reward": -1.805960774421692,
+    "vehicles": 15.0,
+    "travel_time": 1512.775634765625,
+    "total_late": 20.739784240722656,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST040",
+    "reward": -2.0236127376556396,
+    "vehicles": 15.0,
+    "travel_time": 1832.50927734375,
+    "total_late": 40.58416748046875,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID043",
+    "reward": -1.9688242673873901,
+    "vehicles": 15.0,
+    "travel_time": 1786.12890625,
+    "total_late": 21.94696807861328,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID045",
+    "reward": -1.4815216064453125,
+    "vehicles": 15.0,
+    "travel_time": 1014.0682373046875,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID044",
+    "reward": -1.5637253522872925,
+    "vehicles": 15.0,
+    "travel_time": 1153.563720703125,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST044",
+    "reward": -1.3611940145492554,
+    "vehicles": 15.0,
+    "travel_time": 809.878173828125,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID045",
+    "reward": -3.0546512603759766,
+    "vehicles": 15.0,
+    "travel_time": 2400.917236328125,
+    "total_late": 513.0694580078125,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID046",
+    "reward": -2.0342295169830322,
+    "vehicles": 15.0,
+    "travel_time": 1854.7171630859375,
+    "total_late": 38.90739440917969,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID046",
+    "reward": -1.8811150789260864,
+    "vehicles": 15.0,
+    "travel_time": 1645.75244140625,
+    "total_late": 18.562217712402344,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST048",
+    "reward": -1.5455942153930664,
+    "vehicles": 15.0,
+    "travel_time": 1122.7960205078125,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID047",
+    "reward": -1.649557113647461,
+    "vehicles": 15.0,
+    "travel_time": 1299.2158203125,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID047",
+    "reward": -1.9313867092132568,
+    "vehicles": 15.0,
+    "travel_time": 1676.6822509765625,
+    "total_late": 40.31378936767578,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID048",
+    "reward": -1.645966649055481,
+    "vehicles": 15.0,
+    "travel_time": 1281.2733154296875,
+    "total_late": 4.739830017089844,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST052",
+    "reward": -1.8490567207336426,
+    "vehicles": 15.0,
+    "travel_time": 1622.517333984375,
+    "total_late": 6.095802307128906,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID049",
+    "reward": -2.1853394508361816,
+    "vehicles": 15.0,
+    "travel_time": 1990.1329345703125,
+    "total_late": 87.3115463256836,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID048",
+    "reward": -1.8210828304290771,
+    "vehicles": 15.0,
+    "travel_time": 1552.0684814453125,
+    "total_late": 15.287216186523438,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID049",
+    "reward": -1.7923434972763062,
+    "vehicles": 15.0,
+    "travel_time": 1524.7769775390625,
+    "total_late": 6.696136474609375,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST056",
+    "reward": -2.143477201461792,
+    "vehicles": 15.0,
+    "travel_time": 1958.9053955078125,
+    "total_late": 71.38729095458984,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID050",
+    "reward": -2.1088531017303467,
+    "vehicles": 15.0,
+    "travel_time": 1924.857177734375,
+    "total_late": 61.50444030761719,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST058",
+    "reward": -2.292819023132324,
+    "vehicles": 15.0,
+    "travel_time": 2079.5673828125,
+    "total_late": 124.49279022216797,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID051",
+    "reward": -1.6525299549102783,
+    "vehicles": 15.0,
+    "travel_time": 1304.2606201171875,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST060",
+    "reward": -2.0856571197509766,
+    "vehicles": 15.0,
+    "travel_time": 1899.941162109375,
+    "total_late": 55.72581481933594,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID052",
+    "reward": -2.4201014041900635,
+    "vehicles": 15.0,
+    "travel_time": 2167.82666015625,
+    "total_late": 175.58578491210938,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID053",
+    "reward": -1.8257170915603638,
+    "vehicles": 15.0,
+    "travel_time": 1586.1259765625,
+    "total_late": 4.8098602294921875,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID054",
+    "reward": -2.210298776626587,
+    "vehicles": 15.0,
+    "travel_time": 1954.5186767578125,
+    "total_late": 118.4990463256836,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID055",
+    "reward": -3.4139251708984375,
+    "vehicles": 15.0,
+    "travel_time": 2530.925537109375,
+    "total_late": 704.9338989257812,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID056",
+    "reward": -1.8599988222122192,
+    "vehicles": 15.0,
+    "travel_time": 1638.37158203125,
+    "total_late": 7.181373596191406,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID050",
+    "reward": -1.5183374881744385,
+    "vehicles": 15.0,
+    "travel_time": 1076.54296875,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST067",
+    "reward": -1.8806155920028687,
+    "vehicles": 15.0,
+    "travel_time": 1668.18994140625,
+    "total_late": 9.248222351074219,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID057",
+    "reward": -1.904516577720642,
+    "vehicles": 15.0,
+    "travel_time": 1650.1669921875,
+    "total_late": 32.68097686767578,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID058",
+    "reward": -2.377443313598633,
+    "vehicles": 15.0,
+    "travel_time": 2146.706298828125,
+    "total_late": 155.07846069335938,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID051",
+    "reward": -1.9980521202087402,
+    "vehicles": 15.0,
+    "travel_time": 1748.2647705078125,
+    "total_late": 56.93186950683594,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST071",
+    "reward": -2.1446170806884766,
+    "vehicles": 15.0,
+    "travel_time": 1960.0048828125,
+    "total_late": 71.7210922241211,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID052",
+    "reward": -2.1506845951080322,
+    "vehicles": 15.0,
+    "travel_time": 1941.64404296875,
+    "total_late": 83.18395233154297,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID053",
+    "reward": -1.9551637172698975,
+    "vehicles": 15.0,
+    "travel_time": 1668.09033203125,
+    "total_late": 59.889892578125,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST074",
+    "reward": -2.1761081218719482,
+    "vehicles": 15.0,
+    "travel_time": 1987.3236083984375,
+    "total_late": 82.16915130615234,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID059",
+    "reward": -1.7331410646438599,
+    "vehicles": 15.0,
+    "travel_time": 1428.9769287109375,
+    "total_late": 4.830635070800781,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_BASE_TEST076",
+    "reward": -1.5665359497070312,
+    "vehicles": 15.0,
+    "travel_time": 1158.3330078125,
+    "total_late": 0.0,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID060",
+    "reward": -1.699829339981079,
+    "vehicles": 15.0,
+    "travel_time": 1381.890380859375,
+    "total_late": 1.0540237426757812,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_RAIN_IID054",
+    "reward": -1.8444883823394775,
+    "vehicles": 15.0,
+    "travel_time": 1553.9560546875,
+    "total_late": 30.419395446777344,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID061",
+    "reward": -1.8077070713043213,
+    "vehicles": 15.0,
+    "travel_time": 1546.8016357421875,
+    "total_late": 8.314704895019531,
+    "unserved": 0.0
+  },
+  {
+    "name": "RC101_ACC_IID062",
+    "reward": -1.879693865776062,
+    "vehicles": 15.0,
+    "travel_time": 1657.6307373046875,
+    "total_late": 12.846260070800781,
+    "unserved": 0.0
+  }
+]
