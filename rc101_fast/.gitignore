@@ -1,0 +1,9 @@
+distance_only/
+shared/calls/
+__pycache__/
+*.log
+*.err
+*.lock
+.env
+
+status_pc*.json
